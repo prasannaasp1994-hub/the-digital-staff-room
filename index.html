@@ -1,281 +1,609 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="THE DIGITAL STAFF ROOM - Education, Teachers and Technology">
-  <title>THE DIGITAL STAFF ROOM</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="THE DIGITAL STAFF ROOM - One Platform for Every Teacher, Student and School.">
+<title>THE DIGITAL STAFF ROOM | Education Platform</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --navy:#092c50;
+  --blue:#075985;
+  --green:#087b49;
+  --gold:#e9ad32;
+  --light:#f3f7fb;
+  --white:#ffffff;
+  --text:#182b42;
+}
 
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f7fb;
-      color: #17243a;
-    }
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
 
-    header {
-      background: #082b50;
-      color: white;
-      padding: 18px 5%;
-      text-align: center;
-    }
+body {
+  font-family:Arial, sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.6;
+}
 
-    .brand {
-      font-size: 27px;
-      font-weight: bold;
-    }
+a { text-decoration:none; }
 
-    header p {
-      color: #f5c34d;
-      margin-top: 8px;
-    }
+header {
+  background:var(--navy);
+  color:white;
+  padding:12px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
 
-    nav {
-      background: #064b79;
-      padding: 13px;
-      text-align: center;
-    }
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      display: inline-block;
-      padding: 8px 12px;
-      font-size: 14px;
-    }
+.brand img {
+  width:65px;
+  height:65px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+}
 
-    .hero {
-      background: linear-gradient(120deg, #082b50, #087b75);
-      color: white;
-      text-align: center;
-      padding: 65px 20px;
-    }
+.brand h2 {
+  font-size:21px;
+  line-height:1.3;
+}
 
-    .hero h1 {
-      font-size: 34px;
-      margin-bottom: 15px;
-    }
+.brand p {
+  color:var(--gold);
+  font-size:12px;
+}
 
-    .hero p {
-      font-size: 17px;
-      line-height: 1.7;
-    }
+.login-btn {
+  background:var(--gold);
+  color:var(--navy);
+  padding:10px 20px;
+  border-radius:7px;
+  font-weight:bold;
+}
 
-    .hero button {
-      margin-top: 25px;
-      padding: 13px 25px;
-      border: none;
-      border-radius: 8px;
-      background: #f5c34d;
-      color: #082b50;
-      font-weight: bold;
-      font-size: 16px;
-    }
+nav {
+  background:#06466f;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  padding:8px;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
 
-    .section {
-      padding: 35px 6%;
-      text-align: center;
-    }
+nav a {
+  color:white;
+  padding:10px 13px;
+  font-size:14px;
+}
 
-    .section h2 {
-      margin-bottom: 25px;
-      color: #082b50;
-    }
+nav a:hover {
+  background:#087b75;
+  border-radius:5px;
+}
 
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 18px;
-    }
+.hero {
+  background:linear-gradient(120deg,#092c50,#087b75);
+  color:white;
+  text-align:center;
+  padding:75px 20px;
+}
 
-    .card {
-      background: white;
-      padding: 25px 18px;
-      border-radius: 12px;
-      box-shadow: 0 3px 12px #00000012;
-    }
+.hero img {
+  width:145px;
+  height:145px;
+  object-fit:contain;
+  border-radius:50%;
+  background:white;
+  padding:5px;
+  margin-bottom:18px;
+}
 
-    .card .emoji {
-      font-size: 38px;
-    }
+.hero h1 {
+  font-size:clamp(28px,5vw,44px);
+  margin-bottom:12px;
+}
 
-    .card h3 {
-      margin: 12px 0;
-      color: #087b75;
-    }
+.hero p {
+  max-width:700px;
+  margin:auto;
+  font-size:17px;
+}
 
-    .card p {
-      color: #526174;
-      line-height: 1.6;
-      font-size: 14px;
-    }
+.hero-buttons {
+  margin-top:25px;
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
 
-    .tools {
-      background: #e8f1f8;
-    }
+.btn {
+  display:inline-block;
+  padding:12px 23px;
+  border-radius:7px;
+  font-weight:bold;
+}
 
-    footer {
-      background: #082b50;
-      color: white;
-      text-align: center;
-      padding: 25px 15px;
-      line-height: 1.8;
-    }
+.btn-gold {
+  background:var(--gold);
+  color:var(--navy);
+}
 
-    footer strong {
-      color: #f5c34d;
-    }
+.btn-white {
+  background:white;
+  color:var(--navy);
+}
 
-    @media(max-width: 600px) {
-      .brand { font-size: 22px; }
-      .hero h1 { font-size: 27px; }
-      nav a { padding: 7px; }
-    }
-  </style>
+.section {
+  padding:55px 6%;
+  text-align:center;
+}
+
+.section h2 {
+  color:var(--navy);
+  font-size:29px;
+  margin-bottom:10px;
+}
+
+.subtitle {
+  color:#65758a;
+  margin-bottom:30px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  text-align:center;
+}
+
+.card {
+  background:white;
+  border-radius:13px;
+  padding:27px 20px;
+  box-shadow:0 4px 15px #092c5010;
+  border-bottom:4px solid var(--green);
+  transition:.2s;
+}
+
+.card:hover {
+  transform:translateY(-5px);
+}
+
+.card .emoji {
+  font-size:43px;
+}
+
+.card h3 {
+  color:var(--navy);
+  margin:10px 0;
+}
+
+.card p {
+  font-size:14px;
+  color:#65758a;
+}
+
+.card a {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--green);
+  font-weight:bold;
+  font-size:14px;
+}
+
+.blue-section {
+  background:#e8f1f8;
+}
+
+.green-section {
+  background:#eaf5ee;
+}
+
+.stats {
+  background:var(--navy);
+  color:white;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:20px;
+  padding:35px 5%;
+  text-align:center;
+}
+
+.stats h2 {
+  color:var(--gold);
+  font-size:28px;
+}
+
+.cta {
+  background:linear-gradient(120deg,#087b49,#075985);
+  color:white;
+  padding:45px 20px;
+  text-align:center;
+}
+
+.cta h2 {
+  margin-bottom:10px;
+}
+
+footer {
+  background:#061d35;
+  color:white;
+  text-align:center;
+  padding:35px 15px;
+}
+
+footer img {
+  width:85px;
+  height:85px;
+  object-fit:contain;
+  background:white;
+  border-radius:50%;
+  margin-bottom:12px;
+}
+
+footer p {
+  font-size:14px;
+  margin:5px;
+}
+
+footer strong {
+  color:var(--gold);
+}
+
+.footer-links {
+  margin:15px 0;
+}
+
+.footer-links a {
+  color:#dce9f5;
+  margin:6px;
+  display:inline-block;
+  font-size:13px;
+}
+
+@media(max-width:600px) {
+  header {
+    justify-content:center;
+    text-align:center;
+  }
+
+  .brand {
+    justify-content:center;
+  }
+
+  .brand h2 {
+    font-size:17px;
+  }
+
+  .brand img {
+    width:55px;
+    height:55px;
+  }
+
+  nav {
+    position:relative;
+  }
+
+  nav a {
+    padding:8px;
+    font-size:12px;
+  }
+
+  .hero {
+    padding:48px 15px;
+  }
+
+  .section {
+    padding:40px 5%;
+  }
+}
+</style>
 </head>
 
 <body>
 
+<!-- HEADER -->
 <header>
-  <div class="brand">📚 THE DIGITAL STAFF ROOM</div>
-  <p>Knowledge Today, A Brighter Tomorrow</p>
+  <div class="brand">
+    <img src="logo.png" alt="Digital Staff Room Logo">
+    <div>
+      <h2>THE DIGITAL STAFF ROOM</h2>
+      <p>Knowledge Today, A Brighter Tomorrow</p>
+    </div>
+  </div>
+
+  <a class="login-btn" href="#login">LOGIN / REGISTER</a>
 </header>
 
+<!-- NAVIGATION -->
 <nav>
   <a href="#home">Home</a>
   <a href="#teachers">Teachers</a>
   <a href="#students">Students</a>
   <a href="#schools">Schools</a>
   <a href="#inclusive">Inclusive Education</a>
+  <a href="#parents">Parents</a>
   <a href="#tools">Digital Tools</a>
+  <a href="#about">About</a>
 </nav>
 
+<!-- HERO -->
 <section class="hero" id="home">
-  <h1>Welcome to THE DIGITAL STAFF ROOM</h1>
+  <img src="logo.png" alt="Official Logo">
+
+  <h1>THE DIGITAL STAFF ROOM</h1>
+
   <p>
-    One Platform. Every Teacher. Every School.<br>
-    Learn • Share • Update • Grow • Empower
+    One Platform. Every Teacher. Every School.
+    <br>
+    Education • Teachers • Technology • School Updates
   </p>
-  <button onclick="document.getElementById('teachers').scrollIntoView({behavior:'smooth'})">
-    Explore Our Services
-  </button>
+
+  <div class="hero-buttons">
+    <a class="btn btn-gold" href="#teachers">Explore Services</a>
+    <a class="btn btn-white" href="#students">Start Learning</a>
+  </div>
 </section>
 
+<!-- STATS -->
+<section class="stats">
+  <div>
+    <h2>01</h2>
+    <p>Learn</p>
+  </div>
+  <div>
+    <h2>02</h2>
+    <p>Share</p>
+  </div>
+  <div>
+    <h2>03</h2>
+    <p>Update</p>
+  </div>
+  <div>
+    <h2>04</h2>
+    <p>Grow</p>
+  </div>
+  <div>
+    <h2>05</h2>
+    <p>Empower</p>
+  </div>
+</section>
+
+<!-- TEACHER ZONE -->
 <section class="section" id="teachers">
   <h2>👨‍🏫 Teacher Zone</h2>
+  <p class="subtitle">Everything teachers need in one place</p>
+
   <div class="cards">
     <div class="card">
       <div class="emoji">📚</div>
       <h3>Lesson Plans</h3>
-      <p>Teaching plans, classroom activities and subject resources.</p>
+      <p>Subject-wise lesson plans, teaching diaries and classroom activities.</p>
+      <a href="#login">Explore Resources →</a>
     </div>
+
     <div class="card">
       <div class="emoji">📝</div>
       <h3>Worksheets</h3>
-      <p>Ready-to-use worksheets and question papers.</p>
+      <p>Create worksheets, question papers and practice materials.</p>
+      <a href="#login">Explore Resources →</a>
     </div>
+
     <div class="card">
       <div class="emoji">📊</div>
       <h3>Marks & Grades</h3>
-      <p>Student marks, grading and result analysis tools.</p>
+      <p>Student marks, grade calculation and result analysis.</p>
+      <a href="#login">Open Tools →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🗓️</div>
+      <h3>Timetable Maker</h3>
+      <p>Prepare teacher-wise and class-wise timetables.</p>
+      <a href="#login">Create Timetable →</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="students">
+<!-- STUDENT ZONE -->
+<section class="section blue-section" id="students">
   <h2>🎓 Student Learning Zone</h2>
+  <p class="subtitle">Learn better, practise more and grow every day</p>
+
   <div class="cards">
     <div class="card">
       <div class="emoji">📖</div>
       <h3>Study Materials</h3>
-      <p>Learning resources for Classes 1 to 10.</p>
+      <p>Learning materials for Classes 1 to 10.</p>
+      <a href="#login">Start Learning →</a>
     </div>
+
     <div class="card">
-      <div class="emoji">🎯</div>
+      <div class="emoji">🧠</div>
       <h3>Online Tests</h3>
-      <p>Practice questions, quizzes and self-assessment.</p>
+      <p>Subject-wise quizzes and practice tests.</p>
+      <a href="#login">Take a Test →</a>
     </div>
+
     <div class="card">
-      <div class="emoji">💡</div>
-      <h3>Learning Activities</h3>
-      <p>Interactive activities for better understanding.</p>
+      <div class="emoji">🎨</div>
+      <h3>Activity Learning</h3>
+      <p>Fun educational activities for children.</p>
+      <a href="#login">Explore Activities →</a>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Digital Classroom</h3>
+      <p>Interactive digital learning resources.</p>
+      <a href="#login">Enter Classroom →</a>
     </div>
   </div>
 </section>
 
+<!-- SCHOOL ZONE -->
 <section class="section" id="schools">
   <h2>🏫 School Management Zone</h2>
+  <p class="subtitle">Digital solutions for schools and headmasters</p>
+
   <div class="cards">
     <div class="card">
       <div class="emoji">📋</div>
       <h3>School Records</h3>
-      <p>Digital registers and school information tools.</p>
+      <p>Digital school registers and student records.</p>
+      <a href="#login">Explore →</a>
     </div>
+
     <div class="card">
-      <div class="emoji">🗓️</div>
-      <h3>Timetable Creator</h3>
-      <p>Create class-wise and teacher-wise timetables.</p>
+      <div class="emoji">👥</div>
+      <h3>Staff Management</h3>
+      <p>Staff information and school administration tools.</p>
+      <a href="#login">Explore →</a>
     </div>
+
     <div class="card">
       <div class="emoji">📈</div>
-      <h3>School Reports</h3>
-      <p>Academic performance and result analysis.</p>
+      <h3>Result Analysis</h3>
+      <p>Academic performance and examination reports.</p>
+      <a href="#login">Explore →</a>
     </div>
   </div>
 </section>
 
-<section class="section" id="inclusive">
+<!-- INCLUSIVE EDUCATION -->
+<section class="section green-section" id="inclusive">
   <h2>💚 Inclusive Education Zone</h2>
+  <p class="subtitle">Every child deserves an opportunity to learn</p>
+
   <div class="cards">
     <div class="card">
       <div class="emoji">🤝</div>
       <h3>CWSN Resources</h3>
-      <p>Inclusive learning resources and accessible materials.</p>
+      <p>Inclusive education materials and accessible learning resources.</p>
+      <a href="#login">Explore →</a>
     </div>
+
     <div class="card">
       <div class="emoji">🧩</div>
       <h3>IEP Support</h3>
-      <p>Individual education planning resources and tools.</p>
+      <p>Individualised education planning resources.</p>
+      <a href="#login">Explore →</a>
     </div>
+
     <div class="card">
       <div class="emoji">🌈</div>
       <h3>Special Learning</h3>
-      <p>Activities for diverse learning needs.</p>
+      <p>Learning activities for diverse educational needs.</p>
+      <a href="#login">Explore →</a>
     </div>
   </div>
 </section>
 
-<section class="section tools" id="tools">
+<!-- PARENTS -->
+<section class="section" id="parents">
+  <h2>👨‍👩‍👧 Parent Zone</h2>
+  <p class="subtitle">Stay connected with your child's learning journey</p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>Progress Updates</h3>
+      <p>Follow your child's learning progress.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📅</div>
+      <h3>Learning Activities</h3>
+      <p>Support learning at home with useful activities.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">📢</div>
+      <h3>School Information</h3>
+      <p>Access school information and learning resources.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DIGITAL TOOLS -->
+<section class="section blue-section" id="tools">
   <h2>🛠️ Digital Education Tools</h2>
+  <p class="subtitle">Useful tools for everyday educational work</p>
+
   <div class="cards">
     <div class="card">
       <div class="emoji">🧮</div>
       <h3>Calculators</h3>
       <p>Useful educational calculation tools.</p>
     </div>
+
     <div class="card">
       <div class="emoji">📄</div>
-      <h3>PDF Resources</h3>
-      <p>Downloadable learning and teaching materials.</p>
+      <h3>PDF Creator</h3>
+      <p>Educational documents and printable resources.</p>
     </div>
+
     <div class="card">
-      <div class="emoji">🌐</div>
+      <div class="emoji">📰</div>
       <h3>Education Updates</h3>
-      <p>Important education news and information.</p>
+      <p>School news, educational information and updates.</p>
     </div>
   </div>
 </section>
 
+<!-- LOGIN PLACEHOLDER -->
+<section class="cta" id="login">
+  <h2>Join THE DIGITAL STAFF ROOM</h2>
+  <p>Registration, secure user accounts and membership access are coming in a future development stage.</p>
+  <br>
+  <a href="#home" class="btn btn-gold">Explore Homepage</a>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <h2>About Our Platform</h2>
+  <p class="subtitle">
+    A digital education platform designed to bring teachers,
+    students, schools and parents together.
+  </p>
+  <h3>Learn • Share • Update • Grow • Empower</h3>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  <h3>📚 THE DIGITAL STAFF ROOM</h3>
+  <img src="logo.png" alt="Digital Staff Room Logo">
+
+  <h2>THE DIGITAL STAFF ROOM</h2>
   <p>One Platform. Every Teacher. Every School.</p>
+
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#students">Students</a>
+    <a href="#schools">Schools</a>
+    <a href="#about">About</a>
+  </div>
+
   <p>Founded by <strong>A SIVA PRASANNA KUMAR</strong></p>
+  <p>Knowledge Today, A Brighter Tomorrow</p>
   <p>© 2026 THE DIGITAL STAFF ROOM. All Rights Reserved.</p>
 </footer>
 
