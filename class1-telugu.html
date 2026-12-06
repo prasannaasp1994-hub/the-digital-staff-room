@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="screen-orientation" content="landscape">
+<title>THE DIGITAL STAFF ROOM | Class 1 Telugu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;800&family=Ramabhadra&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#140c2b;font-family:'Noto Sans Telugu',sans-serif;color:#222;user-select:none;-webkit-user-select:none}
+button{font-family:'Noto Sans Telugu',sans-serif}
+.big{font-family:'Ramabhadra','Noto Sans Telugu',sans-serif}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;overflow:hidden;background:linear-gradient(#9fd6ff,#e3f4ff 45%,#d9f2cf);box-shadow:0 0 40px rgba(0,0,0,.5)}
+.screen{position:absolute;inset:0 0 56px 0;display:none}
+.screen.on{display:block}
+footer{position:absolute;left:14px;right:14px;bottom:8px;height:42px;background:linear-gradient(90deg,#6a1b9a,#8e24aa,#6a1b9a);color:#fff;border-radius:30px;text-align:center;line-height:36px;font-weight:800;font-family:Arial,sans-serif;font-size:19px;border:3px solid #fff;letter-spacing:.5px}
+footer b{color:#ffd54f}
+/* header */
+.hdr{position:absolute;left:14px;right:14px;top:10px;height:72px;display:flex;align-items:center;gap:14px}
+.badge{background:linear-gradient(135deg,#8e24aa,#5e1786);color:#fff;border-radius:18px;padding:2px 18px;text-align:center;line-height:1.15;box-shadow:0 4px 12px rgba(0,0,0,.2);border:3px solid #fff;flex:none}
+.badge b{display:block;font-size:17px}.badge span{font-size:26px;color:#ffd54f;font-weight:800}
+.ltitle{flex:1;display:flex;justify-content:center;min-width:0}
+.ltitle div{background:#fff0f5;border:4px solid #f48fb1;border-radius:40px;padding:2px 34px;font-size:34px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.15);white-space:nowrap}
+.ltitle .n{color:#1565c0}.ltitle .w{color:#d50000;margin-left:16px}
+.hbtns{display:flex;gap:10px;align-items:center;flex:none}
+.hb{width:60px;height:60px;border-radius:16px;border:3px solid #fff;font-size:28px;color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.2);cursor:pointer;display:grid;place-items:center;padding:0}
+.stars{background:#fff8e1;border:3px solid #ffca28;border-radius:24px;padding:4px 14px;font-weight:800;font-size:22px;white-space:nowrap}
+/* lesson layout */
+nav{position:absolute;left:14px;top:92px;width:272px;bottom:6px;display:flex;flex-direction:column;gap:7px}
+nav button{flex:1;display:flex;align-items:center;gap:12px;border:3px solid #fff;border-radius:16px;padding:0 12px;font-weight:700;font-size:21px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.12);text-align:left;color:#333}
+nav button i{font-style:normal;width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:26px;color:#fff;flex:none;font-weight:800}
+nav button.on{outline:4px solid #ff9800;transform:scale(1.02)}
+main{position:absolute;left:300px;right:14px;top:92px;bottom:6px;background:rgba(255,255,255,.6);border-radius:24px;padding:16px;overflow-y:auto;overflow-x:hidden}
+main::-webkit-scrollbar{width:10px}main::-webkit-scrollbar-thumb{background:#ce93d8;border-radius:10px}
+.view{display:none}.view.on{display:block;animation:fade .3s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+h2.sec{margin:0 0 12px;font-size:30px;color:#6a1b9a}
+.card{background:#fff;border-radius:20px;padding:18px;box-shadow:0 4px 12px rgba(0,0,0,.1);margin-bottom:14px}
+.btn{border:none;border-radius:14px;padding:10px 22px;font-weight:700;font-size:21px;color:#fff;background:#1565c0;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15);margin:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button{border:3px solid #ce93d8;background:#fff;border-radius:24px;padding:6px 20px;font-weight:700;font-size:20px;cursor:pointer;color:#6a1b9a}
+.tabs button.on{background:#8e24aa;color:#fff;border-color:#8e24aa}
+.spk{width:78px;height:78px;border-radius:50%;border:none;background:#1e88e5;color:#fff;font-size:36px;box-shadow:0 4px 10px rgba(0,0,0,.2);cursor:pointer;flex:none}
+.spk.s{width:50px;height:50px;font-size:23px}
+.r{color:#d50000}.b{color:#1565c0}
+.center{text-align:center}
+/* read */
+.lesson{position:relative;background:#fff;border:5px solid #f8bbd0;border-radius:30px;padding:16px 80px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;height:480px}
+.bigL{font-size:220px;line-height:1.05;font-weight:800}
+.lrow{display:flex;align-items:center;gap:20px;justify-content:center}
+.wordbox{background:#fffde7;border:4px solid #ffe082;border-radius:22px;padding:4px 24px;display:flex;align-items:center;gap:16px;justify-content:center;margin-top:6px}
+.wordbox .wd{font-size:84px;font-weight:800;line-height:1.3}
+.pic svg{width:100%;max-height:420px}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;background:#e91e63;color:#fff;border:4px solid #fff;font-size:38px;box-shadow:0 4px 10px rgba(0,0,0,.2);cursor:pointer;line-height:1;padding:0}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:16px 4px 6px}
+.sc{flex:none;width:158px;background:#fff;border:4px solid #e0e0e0;border-radius:20px;padding:6px;text-align:center;cursor:pointer;transition:.2s}
+.sc svg{height:84px;width:100%}.sc .t{font-size:27px;font-weight:800}
+.sc.on{border-color:#2e7d32;transform:translateY(-6px);box-shadow:0 6px 14px rgba(0,0,0,.18)}
+/* grids */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.wc{background:#fff;border:4px solid #e3f2fd;border-radius:20px;padding:8px;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.wc svg{height:110px;width:100%}.wc .t{font-size:32px;font-weight:800}
+.lbig{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.lbig button{width:150px;height:150px;border-radius:30px;border:5px solid #fff;font-size:96px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2);font-family:'Ramabhadra','Noto Sans Telugu';line-height:1}
+.lbig button.on{outline:6px solid #ffca28}
+.varna{display:grid;grid-template-columns:repeat(17,1fr);gap:6px}
+.varna button{height:56px;border-radius:12px;border:2px solid #bbdefb;background:#f5fbff;font-size:28px;font-weight:700;cursor:pointer;padding:0}
+.varna button.ok{background:#66bb6a;color:#fff;border-color:#2e7d32}
+.boxes{display:flex;gap:0;justify-content:center;margin:12px 0}
+.boxes .bx{text-align:center}
+.boxes .bx button{width:92px;height:92px;font-size:52px;font-weight:800;border:3px solid #333;margin-left:-3px;background:#fff;cursor:pointer;font-family:'Ramabhadra','Noto Sans Telugu'}
+.boxes .bx div{font-weight:800;font-size:24px}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:150px;padding:12px 22px;margin:7px;border:4px solid #90caf9;background:#fff;border-radius:18px;font-size:32px;font-weight:800;cursor:pointer}
+.opt.ok{background:#c8e6c9;border-color:#2e7d32}
+.opt.no{background:#ffcdd2;border-color:#c62828}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.no{animation:shake .35s}
+.qpic svg{height:200px;width:100%;max-width:340px}
+.song{font-size:32px;font-weight:700;line-height:1.85}
+.song .ln{padding:0 12px;border-radius:12px;transition:.2s;display:inline-block}
+.song .ln.on{background:#fff59d;transform:scale(1.04)}
+.tw{cursor:pointer;padding:0 5px;border:4px solid transparent;border-radius:50%;display:inline-block}
+.tw.circ{border-color:#d50000}
+.ak{cursor:pointer;border:4px solid transparent;border-radius:50%;padding:0 3px;display:inline-block}
+.ak.circ{border-color:#d50000}
+.sent{font-size:30px;font-weight:700;padding:10px;border-bottom:2px dashed #e0e0e0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.q{display:flex;align-items:center;gap:12px;padding:8px;border-bottom:2px dashed #eee;font-size:24px;font-weight:600}
+.cnt{font-weight:800;color:#2e7d32}
+.slots{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.slots span{width:96px;height:96px;border:4px dashed #8e24aa;border-radius:16px;display:grid;place-items:center;font-size:52px;font-weight:800;background:#faf5ff}
+.tiles button{width:92px;height:92px;font-size:46px;font-weight:800;border-radius:18px;border:4px solid #ffb74d;background:#fff3e0;margin:6px;cursor:pointer}
+.tiles button:disabled{opacity:.3}
+.bubbles{display:grid;grid-template-columns:repeat(8,1fr);gap:14px;max-width:900px;margin:auto}
+.bubbles button{aspect-ratio:1;border-radius:50%;border:none;font-size:44px;font-weight:800;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.bubbles button.pop{background:#66bb6a!important;transform:scale(.85)}
+.canvasWrap{position:relative;background:#fffef5;border:5px solid #ffcc80;border-radius:22px;overflow:hidden;touch-action:none;height:470px}
+.canvasWrap canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:21px}
+.chips button{border:3px solid #90caf9;background:#fff;border-radius:14px;padding:2px 18px;font-size:28px;font-weight:800;cursor:pointer}
+.chips button.on{background:#1e88e5;color:#fff}
+.dot{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #bbb;cursor:pointer;padding:0}
+.dot.on{box-shadow:0 0 0 4px #222}
+.colorRow{display:grid;grid-template-columns:1fr 330px;gap:16px;align-items:start}
+#colorSvg{width:100%;height:500px;display:block;background:#fff;border-radius:18px;border:3px solid #eee}
+#colorSvg .rg{cursor:pointer}
+.palette{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;justify-items:center;margin:10px 0}
+.palette .dot{width:58px;height:58px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;display:flex;gap:12px;align-items:center;padding:8px;border-bottom:2px dashed #eee;font-size:23px}
+.steps li:before{content:counter(s);background:#ff7043;color:#fff;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800;flex:none}
+.prog{height:14px;background:#eee;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.prog div{height:100%;background:linear-gradient(90deg,#66bb6a,#43a047);transition:.3s}
+.sa{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:2px dashed #eee;font-size:22px;font-weight:600}
+.sa span.t{flex:1}
+.sa button{font-size:34px;border:3px solid #ddd;background:#fff;border-radius:14px;padding:0 10px;cursor:pointer}
+.sa button.on{background:#fff59d;border-color:#fbc02d}
+.res{font-size:38px;font-weight:800;color:#6a1b9a}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.storyTxt{background:#e8f5e9;border-radius:16px;padding:14px;font-size:22px;line-height:1.7}
+.mcq{padding:8px 0;border-bottom:2px dashed #eee;font-size:22px;font-weight:700}
+.mcq button{font-size:21px;border:3px solid #90caf9;background:#fff;border-radius:14px;padding:4px 14px;margin:4px;cursor:pointer;font-weight:700}
+.mcq button.ok{background:#c8e6c9;border-color:#2e7d32}.mcq button.no{background:#ffcdd2;border-color:#c62828}
+.rw{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.rw .col{border-radius:18px;padding:10px 24px;display:flex;flex-direction:column;gap:6px;font-size:40px;font-weight:800;min-width:170px;align-items:center}
+/* home */
+.homeHead{position:absolute;left:0;right:0;top:14px;text-align:center}
+.homeHead .t1{display:inline-block;background:linear-gradient(135deg,#8e24aa,#5e1786);color:#ffd54f;border:5px solid #fff;border-radius:50px;padding:4px 50px;font-size:52px;font-weight:800;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.homeHead .t2{font-size:26px;font-weight:800;color:#6a1b9a;margin-top:6px}
+.homeGrid{position:absolute;left:40px;right:40px;top:170px;bottom:16px;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:22px}
+.tile{background:#fff;border:5px solid #fff;border-radius:28px;box-shadow:0 6px 16px rgba(0,0,0,.15);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;position:relative;transition:.2s}
+.tile:active{transform:scale(.97)}
+.tile .num{position:absolute;left:12px;top:10px;width:52px;height:52px;border-radius:50%;color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center}
+.tile svg{height:150px;width:100%}
+.tile .nm{font-size:31px;font-weight:800;text-align:center;line-height:1.25}
+.tile .lt{font-size:22px;font-weight:700;color:#555}
+.tile .st{position:absolute;right:12px;top:12px;font-size:18px;font-weight:800;background:#fff8e1;border:2px solid #ffca28;border-radius:16px;padding:0 10px}
+.homeBtns{position:absolute;right:20px;top:20px;display:flex;gap:10px}
+.ex{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.numGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.numGrid button{background:#fff;border:4px solid #b3e5fc;border-radius:20px;padding:8px;cursor:pointer;text-align:center}
+.numGrid .tn{font-size:64px;font-weight:800;color:#d50000;line-height:1.2}
+.numGrid .en{font-size:26px;font-weight:800;color:#1565c0}
+.numGrid .wd{font-size:22px;font-weight:700}
+/* overlays */
+#modal{position:absolute;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:50}
+#modal .in{background:#fff;border-radius:22px;width:900px;max-height:780px;overflow:auto;padding:22px;font-size:21px}
+table.dm{width:100%;border-collapse:collapse;font-size:19px}
+table.dm td,table.dm th{border:1px solid #ddd;padding:7px;vertical-align:top}
+table.dm th{background:#c2185b;color:#fff}
+#toast{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);background:#2e7d32;color:#fff;padding:12px 30px;border-radius:40px;font-weight:700;font-size:26px;display:none;z-index:60;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.fly{position:absolute;left:800px;top:450px;font-size:44px;pointer-events:none;z-index:70;transition:transform 1s ease-out,opacity 1s}
+#rotate{position:fixed;inset:0;background:linear-gradient(135deg,#6a1b9a,#1565c0);color:#fff;z-index:100;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font-family:'Noto Sans Telugu',sans-serif}
+#rotate .ph{font-size:90px;animation:rot 2s infinite ease-in-out}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+#rotate p{font-size:22px;font-weight:700;margin:16px 0}
+#rotate button{font-size:20px;font-weight:800;border:none;border-radius:30px;padding:12px 26px;margin:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="stage">
+
+ <!-- HOME -->
+ <div class="screen on" id="home">
+  <div class="homeHead"><div class="t1 big">తెలుగు లోగిలి</div><div class="t2">1వ తరగతి – సెమిస్టర్ 1 • పాఠాన్ని ఎంచుకోండి</div></div>
+  <div class="homeBtns">
+   <span class="stars">⭐ <span id="starAll">0</span></span>
+   <button class="hb mute" style="background:#e53935" onclick="toggleMute()">🔊</button>
+   <button class="hb" style="background:#7b1fa2" onclick="fs()">⛶</button>
+  </div>
+  <div class="homeGrid" id="homeGrid"></div>
+ </div>
+
+ <!-- LESSON -->
+ <div class="screen" id="lesson">
+  <div class="hdr">
+   <div class="badge"><b>1వ తరగతి</b><span>తెలుగు</span></div>
+   <div class="ltitle"><div><span class="n" id="hN"></span><span class="w big" id="hT"></span></div></div>
+   <div class="hbtns">
+    <span class="stars">⭐ <span id="starN">0</span></span>
+    <button class="hb" style="background:#ff9800" onclick="nextLesson(-1)" title="ముందు పాఠం">⏮</button>
+    <button class="hb" style="background:#1e88e5" onclick="goHome()" title="హోమ్">🏠</button>
+    <button class="hb" style="background:#ff9800" onclick="nextLesson(1)" title="తరువాతి పాఠం">⏭</button>
+    <button class="hb mute" style="background:#e53935" onclick="toggleMute()">🔊</button>
+    <button class="hb" style="background:#7b1fa2" onclick="fs()">⛶</button>
+   </div>
+  </div>
+  <nav id="nav"></nav>
+  <main id="main">
+   <section class="view" id="v-read">
+    <div class="lesson">
+     <button class="arrow" style="left:10px" onclick="slide(-1)">‹</button>
+     <div>
+      <div class="lrow"><div class="bigL big" id="rL"></div><button class="spk" onclick="speak(say(curL1()))">🔊</button></div>
+      <div class="wordbox"><span class="wd big" id="rW"></span><button class="spk s" style="background:#43a047" onclick="speak(WW[ri].w)">🔊</button></div>
+     </div>
+     <div class="pic" id="rP"></div>
+     <button class="arrow" style="right:10px" onclick="slide(1)">›</button>
+    </div>
+    <div class="strip" id="strip"></div>
+    <div class="center"><button class="btn" style="background:#8e24aa" onclick="openOutcomes()">📋 అభ్యసన ఫలితాలు (ఉపాధ్యాయులకు)</button></div>
+   </section>
+   <section class="view" id="v-letters"><h2 class="sec">అ అక్షరాలు నేర్చుకోండి</h2><div class="lbig" id="lBtns"></div><div id="lDetail" style="margin-top:16px"></div></section>
+   <section class="view" id="v-words"><h2 class="sec">📚 పదాలు నేర్చుకోండి</h2><div class="card center" id="wDetail" style="font-size:22px">పదం మీద నొక్కండి – వినండి, అక్షరాలుగా విడదీసి చూడండి.</div><div class="grid" id="wGrid"></div></section>
+   <section class="view" id="v-song"><h2 class="sec">🎵 గేయం వినండి – పాడండి</h2><div id="songBox"></div></section>
+   <section class="view" id="v-act"><h2 class="sec">📋 పాఠ్య క్రియలు</h2><div class="tabs" id="actTabs"></div><div id="actBox"></div></section>
+   <section class="view" id="v-games"><h2 class="sec">🎮 ఆటలు</h2><div class="tabs" id="gameTabs"></div><div class="card" id="gameBox"></div></section>
+   <section class="view" id="v-write"><h2 class="sec">✏️ రాయడం అభ్యాసం</h2>
+    <div class="card">
+     <div class="chips" id="gChips"></div><div class="chips" id="pChips"></div>
+     <div class="canvasWrap" id="cWrap"><canvas id="cG"></canvas><canvas id="cD"></canvas></div>
+     <div class="center" style="margin-top:8px">
+      <button class="btn" style="background:#e53935" onclick="clearDraw()">🧽 తుడిపేయండి</button>
+      <button class="btn" style="background:#43a047" onclick="praise()">👍 పూర్తయింది</button>
+      <button class="btn" style="background:#fb8c00" onclick="speak(guide==='🖼️ బొమ్మ'?cur.key:say(guide))">🔊 వినండి</button>
+     </div>
+    </div>
+   </section>
+   <section class="view" id="v-color"><h2 class="sec">🎨 రంగులు వేయండి</h2>
+    <div class="colorRow">
+     <div id="colorHolder"></div>
+     <div class="card center" style="margin:0">
+      <b style="font-size:22px">రంగు ఎంచుకోండి</b>
+      <div class="palette" id="palette"></div>
+      <p style="font-size:19px;margin:6px 0">రంగును ఎంచుకుని, బొమ్మలో భాగాన్ని నొక్కండి.</p>
+      <button class="btn" style="background:#e53935" onclick="resetColor()">↺ మళ్ళీ</button>
+      <button class="btn" style="background:#43a047" onclick="praise()">👍 పూర్తయింది</button>
+      <button class="btn" style="background:#fb8c00" onclick="guide='🖼️ బొమ్మ';go('write')">✏️ చుక్కలతో గీయండి</button>
+     </div>
+    </div>
+    <div class="card" style="margin-top:14px" id="knowBox"></div>
+   </section>
+   <section class="view" id="v-quiz"><h2 class="sec">🏆 పరీక్ష – నేనేమి నేర్చుకున్నాను?</h2><div class="card" id="quizBox"></div></section>
+  </main>
+ </div>
+
+ <!-- EXTRA -->
+ <div class="screen" id="extra">
+  <div class="hdr">
+   <div class="badge"><b>1వ తరగతి</b><span>తెలుగు</span></div>
+   <div class="ltitle"><div><span class="w big" id="xT" style="margin:0"></span></div></div>
+   <div class="hbtns"><button class="hb" style="background:#1e88e5" onclick="goHome()">🏠</button><button class="hb mute" style="background:#e53935" onclick="toggleMute()">🔊</button><button class="hb" style="background:#7b1fa2" onclick="fs()">⛶</button></div>
+  </div>
+  <main id="xMain" style="left:14px"></main>
+ </div>
+
+ <footer>💻 DESIGNED AND DEVELOPED BY <b>A SIVA PRASANNA KUMAR</b> SA SPL</footer>
+ <div id="modal" onclick="if(event.target===this)this.style.display='none'"><div class="in" id="modalIn"></div></div>
+ <div id="toast"></div>
+</div>
+
+<div id="rotate">
+ <div class="ph">📱</div>
+ <p>ఫోన్‌ను అడ్డంగా (Landscape) తిప్పండి</p>
+ <button style="background:#ffd54f;color:#4a148c" onclick="fsLand()">⛶ పూర్తి తెరలో అడ్డంగా తెరవండి</button>
+ <button style="background:rgba(255,255,255,.2);color:#fff" onclick="skipRotate=true;fit()">ఇలాగే చూడండి</button>
+</div>
+
+<script>
+/* ============ SMALL HELPERS ============ */
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Telugu akshara splitter (consonant + virama clusters + vowel signs + anusvara)
+function aks(w){const c=[...w],o=[];let i=0;while(i<c.length){let s=c[i++];while(i<c.length){const x=c[i].charCodeAt(0);if(x===0x0C4D){s+=c[i++];if(i<c.length)s+=c[i++];continue}if((x>=0x0C3E&&x<=0x0C56)||(x>=0x0C00&&x<=0x0C03)){s+=c[i++];continue}break}o.push(s)}return o}
+const say=l=>l==='ం'?'సున్నా':l;
+const PAL=['#e53935','#1e88e5','#43a047','#fb8c00','#8e24aa','#00897b'];
+function colorWord(w){return aks(w).map((p,i)=>`<span style="color:${i%2?'#1565c0':'#d50000'}">${p}</span>`).join('')}
+
+/* ============ ART ============ */
+const emo=(e,s)=>`<svg viewBox="0 0 120 100"><text x="60" y="${s?80:82}" font-size="${s||78}" text-anchor="middle">${e}</text></svg>`;
+let jd='';for(let y=28;y<=90;y+=6)for(let x=32;x<=88;x+=6){const xx=x+(y%12?3:0),dx=(xx-60)/30,dy=(y-58)/36;if(dx*dx+dy*dy<.85)jd+=`<circle cx="${xx}" cy="${y}" r="1.5" fill="#5f7f1f"/>`}
+let vs='';[[36,52],[52,70],[30,70],[58,50],[70,38],[86,36],[80,56],[66,30]].forEach(p=>vs+=`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="#7a3d0a"/>`);
+let ld='';for(let i=0;i<26;i++){const a=i*2.4,r=6+(i%5)*5;ld+=`<circle cx="${60+Math.cos(a)*r}" cy="${55+Math.sin(a)*r}" r="2.2" fill="#e65100"/>`}
+let chess='';for(let r=0;r<6;r++)for(let c=0;c<6;c++)if((r+c)%2)chess+=`<rect x="${24+c*12}" y="${18+r*12}" width="12" height="12" fill="#222"/>`;
+const ART={
+boat:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="80" rx="56" ry="13" fill="#9ad8f5"/><path d="M12 82q8-4 16 0t16 0t16 0t16 0t16 0t16 0" stroke="#4aa8d8" stroke-width="2" fill="none"/><path d="M8 52L112 52L96 77L24 77Z" fill="#a0522d"/><path d="M8 52L112 52L108 58L12 58Z" fill="#6e3511"/><rect x="40" y="57" width="5" height="16" fill="#7a3b14"/><rect x="72" y="57" width="5" height="16" fill="#7a3b14"/><line x1="62" y1="34" x2="95" y2="86" stroke="#c8925a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="95" cy="87" rx="4" ry="9" transform="rotate(-32 95 87)" fill="#c8925a"/></svg>`,
+slate:`<svg viewBox="0 0 120 100"><path d="M44 24Q60 6 76 24" stroke="#8b6b3d" stroke-width="5" fill="none"/><rect x="18" y="22" width="84" height="66" rx="5" fill="#c8a165"/><rect x="26" y="30" width="68" height="50" fill="#2f4f3a"/><path d="M36 48q6-8 12 0t12 0M40 64h40" stroke="#eee" stroke-width="3" fill="none"/></svg>`,
+jack:`<svg viewBox="0 0 120 100"><rect x="57" y="10" width="6" height="14" fill="#6d4c41"/><path d="M63 16Q84 4 92 18Q78 26 63 18Z" fill="#43a047"/><ellipse cx="60" cy="58" rx="31" ry="37" fill="#8db33a"/>${jd}<ellipse cx="50" cy="44" rx="8" ry="14" fill="#b5d46a" opacity=".45"/></svg>`,
+drum:`<svg viewBox="0 0 120 100"><circle cx="52" cy="56" r="38" fill="#a86a2c"/><circle cx="52" cy="56" r="31" fill="#f3e2bf"/><circle cx="52" cy="56" r="31" fill="none" stroke="#7a4a1c" stroke-width="2" stroke-dasharray="3 5"/><line x1="66" y1="44" x2="114" y2="18" stroke="#6b3e1a" stroke-width="4.5" stroke-linecap="round"/><line x1="60" y1="70" x2="114" y2="62" stroke="#6b3e1a" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+tin:`<svg viewBox="0 0 120 100"><rect x="30" y="20" width="60" height="72" rx="4" fill="#cfd6dc" stroke="#8a949c" stroke-width="2.5"/><rect x="38" y="11" width="16" height="11" rx="2" fill="#9aa4ac"/><rect x="36" y="26" width="10" height="60" fill="#eef2f5"/><line x1="30" y1="34" x2="90" y2="34" stroke="#8a949c" stroke-width="2"/></svg>`,
+brinjal:`<svg viewBox="0 0 120 100"><path d="M60 30C90 34 96 78 72 90C50 100 30 80 40 52C44 38 50 30 60 30Z" fill="#5b2a6e"/><ellipse cx="52" cy="58" rx="5" ry="14" fill="#9c6bb3" opacity=".6"/><path d="M44 34Q60 18 76 34Q66 42 60 36Q54 42 44 34Z" fill="#4c8c2b"/><rect x="57" y="12" width="6" height="14" rx="2" fill="#4c8c2b"/></svg>`,
+net:`<svg viewBox="0 0 120 100"><path d="M60 8L18 86Q60 98 102 86Z" fill="#eee4cf" stroke="#7d6a4a" stroke-width="2"/><g stroke="#7d6a4a" stroke-width="1.2" fill="none"><path d="M60 8L38 92M60 8L50 94M60 8L60 95M60 8L70 94M60 8L82 92"/><path d="M48 30Q60 34 72 30M40 46Q60 52 80 46M32 62Q60 70 88 62M25 76Q60 86 95 76"/></g><g fill="#555"><circle cx="22" cy="86" r="3"/><circle cx="40" cy="91" r="3"/><circle cx="60" cy="94" r="3"/><circle cx="80" cy="91" r="3"/><circle cx="98" cy="86" r="3"/></g></svg>`,
+vada:`<svg viewBox="0 0 120 100"><circle cx="42" cy="62" r="27" fill="#d98b2b" stroke="#a85a14" stroke-width="2"/><circle cx="42" cy="62" r="7" fill="#fffaf0" stroke="#a85a14"/><circle cx="80" cy="40" r="25" fill="#e0952f" stroke="#a85a14" stroke-width="2"/><circle cx="80" cy="40" r="6.5" fill="#fffaf0" stroke="#a85a14"/>${vs}</svg>`,
+mattress:`<svg viewBox="0 0 120 100"><path d="M10 46Q60 34 110 46L110 72Q60 84 10 72Z" fill="#2e7bb8"/><path d="M10 46Q60 34 110 46Q60 56 10 46Z" fill="#5aa6dd"/><g fill="#0d3c61">${[20,34,48,62,76,90,100].map((x,i)=>`<circle cx="${x}" cy="${60+(i%2)*6}" r="2.5"/>`).join('')}</g><path d="M10 60Q60 70 110 60" stroke="#1d5b8a" stroke-width="2" fill="none"/></svg>`,
+map:emo('🗺️'),nandi:emo('🐂'),fox:emo('🦊'),bag:emo('🛍️'),
+sapota:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="58" rx="34" ry="30" fill="#9c6239"/><ellipse cx="48" cy="48" rx="10" ry="7" fill="#c08a5e" opacity=".7"/><path d="M58 28q4-12 10-14" stroke="#5d3a1a" stroke-width="4" fill="none"/><path d="M66 16q14-8 22 2q-12 6-22-2z" fill="#4c8c2b"/></svg>`,
+basket:emo('🧺'),bell:emo('🔔'),
+gangalam:`<svg viewBox="0 0 120 100"><path d="M14 40Q18 88 60 88Q102 88 106 40Z" fill="#c9962b"/><ellipse cx="60" cy="40" rx="47" ry="11" fill="#e8c159" stroke="#9c7016" stroke-width="2"/><ellipse cx="60" cy="40" rx="38" ry="7" fill="#7a5512"/><circle cx="12" cy="56" r="7" fill="none" stroke="#9c7016" stroke-width="3"/><circle cx="108" cy="56" r="7" fill="none" stroke="#9c7016" stroke-width="3"/><path d="M28 60Q40 80 60 82" stroke="#f3d98a" stroke-width="4" fill="none"/></svg>`,
+cage:`<svg viewBox="0 0 120 100"><circle cx="60" cy="8" r="4" fill="none" stroke="#b8902e" stroke-width="2.5"/><path d="M24 86L24 44Q24 12 60 12Q96 12 96 44L96 86" fill="#fffbe9" stroke="#b8902e" stroke-width="3"/><g stroke="#b8902e" stroke-width="2">${[33,42,51,60,69,78,87].map(x=>`<line x1="${x}" y1="${x===60?12:16}" x2="${x}" y2="86"/>`).join('')}</g><rect x="18" y="84" width="84" height="8" rx="2" fill="#a37a1f"/><line x1="32" y1="62" x2="88" y2="62" stroke="#8d6b1a" stroke-width="3"/></svg>`,
+pandal:`<svg viewBox="0 0 120 100"><rect x="18" y="30" width="5" height="62" fill="#6d4c41"/><rect x="97" y="30" width="5" height="62" fill="#6d4c41"/><rect x="40" y="34" width="4" height="58" fill="#6d4c41"/><rect x="76" y="34" width="4" height="58" fill="#6d4c41"/><path d="M8 32Q60 6 112 32L112 38Q60 16 8 38Z" fill="#43a047"/><path d="M12 30Q30 14 46 24Q60 10 78 22Q92 12 110 28" stroke="#2e7d32" stroke-width="6" fill="none"/>${[20,36,52,68,84,100].map(x=>`<circle cx="${x}" cy="40" r="3.5" fill="#ff9800"/><circle cx="${x+8}" cy="42" r="3" fill="#e91e63"/>`).join('')}<path d="M10 92h100" stroke="#8d6e63" stroke-width="3"/></svg>`,
+squirrel:emo('🐿️'),onion:emo('🧅'),ring:emo('💍'),head:emo('👦'),door:emo('🚪'),
+tabla:`<svg viewBox="0 0 120 100"><path d="M8 50Q8 92 36 92Q64 92 64 50Z" fill="#9aa1a6"/><ellipse cx="36" cy="50" rx="28" ry="9" fill="#e8dcc0" stroke="#666" stroke-width="1.5"/><ellipse cx="42" cy="50" rx="9" ry="3.5" fill="#222"/><path d="M70 36L72 90Q90 96 108 90L110 36Z" fill="#8d5524"/><ellipse cx="90" cy="36" rx="20" ry="7" fill="#e8dcc0" stroke="#5d3a1a" stroke-width="1.5"/><ellipse cx="90" cy="36" rx="7" ry="2.8" fill="#222"/>${[74,82,90,98,106].map(x=>`<line x1="${x}" y1="40" x2="${x}" y2="90" stroke="#f1e4c8" stroke-width="1.5"/>`).join('')}<path d="M72 64h37" stroke="#5d3a1a" stroke-width="4"/></svg>`,
+school:emo('🏫'),ball:emo('⚽'),
+laddu:`<svg viewBox="0 0 120 100"><ellipse cx="60" cy="88" rx="34" ry="6" fill="#ddd"/><circle cx="60" cy="55" r="32" fill="#fb8c00"/>${ld}<ellipse cx="48" cy="42" rx="9" ry="6" fill="#ffcc80" opacity=".7"/></svg>`,
+clove:`<svg viewBox="0 0 120 100"><path d="M60 92L64 40" stroke="#5d2f13" stroke-width="9" stroke-linecap="round"/><circle cx="64" cy="30" r="11" fill="#6d3a17"/><path d="M50 32L58 20L64 34ZM78 32L70 20L64 34ZM56 42L64 30L72 42Z" fill="#4e260d"/></svg>`,
+plough:`<svg viewBox="0 0 120 100"><path d="M8 30L86 66L82 72L4 36Z" fill="#8d5524"/><path d="M80 60L104 18L110 22L88 70Z" fill="#6d3f19"/><path d="M98 14h20" stroke="#5d3a1a" stroke-width="5" stroke-linecap="round"/><path d="M82 66L96 90L78 76Z" fill="#607d8b"/><path d="M60 54L70 80" stroke="#6d3f19" stroke-width="5"/></svg>`,
+mirror:emo('🪞'),banana:emo('🍌'),saw:emo('🪚'),frog:emo('🐸'),
+chariot:`<svg viewBox="0 0 120 100"><path d="M60 4L78 26H42Z" fill="#fbc02d"/><rect x="38" y="26" width="44" height="8" fill="#e53935"/><path d="M34 34H86L90 62H30Z" fill="#c62828"/><rect x="44" y="38" width="32" height="20" fill="#ffe082"/><rect x="24" y="60" width="72" height="10" fill="#6d4c41"/><circle cx="36" cy="80" r="14" fill="none" stroke="#5d3a1a" stroke-width="5"/><circle cx="84" cy="80" r="14" fill="none" stroke="#5d3a1a" stroke-width="5"/><path d="M36 66V94M22 80H50M84 66V94M70 80H98" stroke="#5d3a1a" stroke-width="2.5"/></svg>`,
+churn:`<svg viewBox="0 0 120 100"><rect x="14" y="44" width="86" height="7" rx="3" fill="#a0703c" transform="rotate(-18 57 47)"/><g transform="rotate(-18 57 47)"><rect x="96" y="36" width="18" height="24" rx="5" fill="#8d5524"/>${[100,105,110].map(x=>`<line x1="${x}" y1="36" x2="${x}" y2="60" stroke="#5d3a1a" stroke-width="2"/>`).join('')}<circle cx="16" cy="47" r="6" fill="#8d5524"/></g></svg>`,
+cradle:`<svg viewBox="0 0 120 100"><path d="M60 4L22 46M60 4L98 46" stroke="#795548" stroke-width="2.5"/><path d="M18 46H102L94 84H26Z" fill="#a0522d"/><path d="M18 46H102" stroke="#6e3511" stroke-width="5"/>${[32,44,56,68,80,92].map(x=>`<line x1="${x}" y1="48" x2="${x-2}" y2="66" stroke="#f5deb3" stroke-width="3"/>`).join('')}<path d="M22 66H98" stroke="#6e3511" stroke-width="3"/><circle cx="44" cy="56" r="8" fill="#f2c7a5"/><path d="M50 52H86V64H50Z" fill="#f48fb1"/>${[30,50,70,90].map((x,i)=>`<circle cx="${x}" cy="${46+(i%2)*3}" r="3" fill="${['#ff9800','#ffeb3b','#e91e63','#ff9800'][i]}"/>`).join('')}</svg>`,
+banyan:emo('🌳'),village:emo('🏘️'),
+yama:`<svg viewBox="0 0 120 100"><text x="60" y="94" font-size="64" text-anchor="middle">🐃</text><text x="60" y="36" font-size="34" text-anchor="middle">👑</text></svg>`,
+machine:emo('⚙️'),
+cot:`<svg viewBox="0 0 120 100"><path d="M14 44L96 44L110 58L28 58Z" fill="#c8a165" stroke="#6d4c41" stroke-width="3"/><g stroke="#8d6e63" stroke-width="1.2">${[24,34,44,54,64,74,84,94].map(x=>`<line x1="${x}" y1="45" x2="${x+12}" y2="57"/><line x1="${x+12}" y1="45" x2="${x}" y2="57"/>`).join('')}</g><g fill="#5d4037"><rect x="12" y="44" width="5" height="34"/><rect x="26" y="57" width="5" height="34"/><rect x="94" y="44" width="5" height="30"/><rect x="108" y="57" width="5" height="32"/></g></svg>`,
+hibiscus:emo('🌺'),fire:emo('🔥'),wheel:emo('🛞'),
+chess:`<svg viewBox="0 0 120 100"><rect x="18" y="12" width="84" height="84" rx="4" fill="#8d5524"/><rect x="24" y="18" width="72" height="72" fill="#fff"/>${chess}</svg>`
+};
+
+/* ============ SCENES ============ */
+function kid(x,y,c,g,s){return `<g transform="translate(${x} ${y}) scale(${s||1})"><line x1="-9" y1="-20" x2="-16" y2="-6" stroke="#c98b5c" stroke-width="4"/><line x1="9" y1="-20" x2="16" y2="-6" stroke="#c98b5c" stroke-width="4"/><line x1="-5" y1="-4" x2="-6" y2="10" stroke="#c98b5c" stroke-width="4"/><line x1="5" y1="-4" x2="6" y2="10" stroke="#c98b5c" stroke-width="4"/><rect x="-9" y="-26" width="18" height="${g?26:20}" rx="5" fill="${c}"/><circle cx="0" cy="-35" r="9" fill="#c98b5c"/><path d="M-9-37Q0-50 9-37Q0-42-9-37Z" fill="#3b2314"/>${g?'<path d="M-8-36q-5 10 0 16M8-36q5 10 0 16" stroke="#3b2314" stroke-width="3" fill="none"/>':''}</g>`}
+const T=(e,x,y,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle">${e}</text>`;
+function tree(x,y,s){s=s||1;return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-6" y="-10" width="12" height="62" fill="#7a4a24"/><circle cx="0" cy="-18" r="30" fill="#4caf50"/><circle cx="-22" cy="-4" r="18" fill="#43a047"/><circle cx="22" cy="-4" r="18" fill="#43a047"/></g>`}
+function pb(x,y,s,c){return `<path d="M${x-14*s} ${y}L${x+14*s} ${y}L${x+9*s} ${y+7*s}L${x-9*s} ${y+7*s}Z M${x-7*s} ${y}L${x} ${y-12*s}L${x+7*s} ${y}Z" fill="${c}" stroke="#666" stroke-width="1"/>`}
+let rain='';for(let i=0;i<46;i++){const x=(i*37)%400,y=(i*53)%100+12;rain+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+10}" stroke="#6f8ea3" stroke-width="1.4"/>`}
+const SV=b=>`<svg viewBox="0 0 400 220" style="width:100%;border-radius:16px;display:block">${b}</svg>`;
+const SCENES=[
+SV(`<rect width="400" height="130" fill="#c9dbe6"/><g fill="#9fb3c2"><ellipse cx="80" cy="30" rx="50" ry="18"/><ellipse cx="125" cy="22" rx="40" ry="16"/><ellipse cx="290" cy="32" rx="62" ry="18"/></g>${rain}<rect y="115" width="400" height="105" fill="#8fd16a"/><path d="M0 172C80 142 140 202 220 166S340 150 400 176L400 202C330 182 260 216 200 196S70 178 0 202Z" fill="#7cc6ec"/>${tree(46,78)}${pb(120,184,1,'#fff')}${pb(205,184,1.2,'#ffe0e0')}${pb(300,176,.9,'#e8eaf6')}${kid(190,160,'#ef6c00',true)}${kid(228,158,'#c2185b',false)}${kid(300,150,'#7e57c2',false)}${kid(338,150,'#ec407a',true)}`),
+SV(`<rect width="400" height="150" fill="#283593"/>${[[30,30],[90,60],[150,20],[220,50],[260,18],[340,70],[380,30],[120,90]].map(p=>T('✨',p[0],p[1],14)).join('')}<circle cx="300" cy="55" r="32" fill="#fff59d"/><circle cx="290" cy="48" r="5" fill="#f0e68c"/><circle cx="310" cy="64" r="4" fill="#f0e68c"/><rect y="150" width="400" height="70" fill="#558b2f"/>${tree(40,118)}<rect x="110" y="165" width="120" height="8" fill="#8d6e63"/><rect x="118" y="173" width="6" height="20" fill="#6d4c41"/><rect x="216" y="173" width="6" height="20" fill="#6d4c41"/>${kid(150,170,'#e91e63',true,1.5)}${kid(200,180,'#ffb300',false,1.1)}<line x1="210" y1="148" x2="270" y2="95" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>${T('🍍',300,200,26)}${T('🍌',340,200,26)}${T('🥭',370,205,24)}`),
+SV(`<rect width="400" height="130" fill="#ffe0b2"/><circle cx="330" cy="110" r="34" fill="#ff9800"/><rect y="120" width="400" height="100" fill="#9ccc65"/><rect x="30" y="70" width="110" height="70" fill="#ffccbc"/><path d="M20 72L85 30L150 72Z" fill="#bf360c"/><rect x="72" y="100" width="24" height="40" fill="#6d4c41"/>${tree(370,100,.8)}${T('🐓',190,120,38)}${T('🐄',330,180,46)}${T('🧺',90,200,34)}${T('🐔',120,206,22)}${kid(230,190,'#7e57c2',true,1.4)}${T('🧺',230,128,26)}${kid(270,196,'#ef6c00',false)}${kid(170,198,'#26a69a',true)}`),
+SV(`<rect width="400" height="220" fill="#d7f0ff"/><rect y="140" width="400" height="80" fill="#8bc34a"/>${tree(70,110,1.6)}${tree(320,110,1.6)}${T('🐿️',100,70,30)}${T('🐿️',300,60,30)}${T('🐿️',210,40,26)}<path d="M110 66Q200 10 290 60" stroke="#795548" stroke-width="2" stroke-dasharray="5 5" fill="none"/>${kid(150,190,'#e91e63',true)}${kid(190,186,'#ff9800',false)}${kid(230,192,'#3f51b5',false)}${kid(270,188,'#9c27b0',true)}`),
+SV(`<rect width="400" height="220" fill="#4a148c"/><path d="M0 0H70Q50 100 70 220H0Z" fill="#c62828"/><path d="M400 0H330Q350 100 330 220H400Z" fill="#c62828"/><path d="M0 0H400V24Q200 44 0 24Z" fill="#b71c1c"/><rect y="170" width="400" height="50" fill="#a1887f"/>${kid(110,168,'#e91e63',true)}${T('🥁',110,196,28)}${kid(170,168,'#ff9800',false)}${T('🎻',150,150,30)}${kid(230,168,'#00897b',true)}${T('🎹',230,200,30)}${kid(290,168,'#3949ab',false)}${T('🎸',300,150,30)}${T('🪘',350,200,30)}${T('🎵',200,60,26)}${T('🎶',260,80,26)}`),
+SV(`<rect width="400" height="110" fill="#bbdefb"/><circle cx="60" cy="40" r="22" fill="#ffeb3b"/><path d="M0 100L400 90V220H0Z" fill="#8d6e63"/>${[0,1,2,3,4,5,6].map(i=>`<path d="M${i*60-20} 220L${i*40+60} 92" stroke="#6d4c41" stroke-width="3"/>`).join('')}<path d="M260 92L400 90V160Z" fill="#7cb342"/>${T('🚜',330,130,44)}${T('🐂',110,170,44)}${T('🐂',160,176,44)}${T('👨‍🌾',220,178,48)}${T('💧',370,200,22)}`),
+SV(`<rect width="400" height="220" fill="#e1f5fe"/><rect y="160" width="400" height="60" fill="#8bc34a"/><rect x="0" y="0" width="34" height="200" fill="#6d4c41"/><circle cx="40" cy="10" r="60" fill="#388e3c"/>${[60,90,120].map(x=>`<path d="M${x} 40V${110+x/3}" stroke="#558b2f" stroke-width="3"/>`).join('')}${T('🐒',100,120,34)}${T('🐒',150,70,30)}${T('🐒',190,150,30)}<path d="M240 190L270 40L330 40L360 190" stroke="#7b1fa2" stroke-width="6" fill="none"/><path d="M270 40H330" stroke="#7b1fa2" stroke-width="8"/><path d="M285 42V140M315 42V140" stroke="#555" stroke-width="2"/><rect x="278" y="140" width="44" height="6" fill="#6d4c41"/>${T('🐈',300,138,30)}${kid(380,188,'#e91e63',true)}`),
+SV(`<rect width="400" height="220" fill="#ffe0b2"/><rect y="170" width="400" height="50" fill="#bcaaa4"/><rect x="290" y="20" width="80" height="70" fill="#1a237e" stroke="#6d4c41" stroke-width="5"/><circle cx="340" cy="45" r="12" fill="#fff59d"/>${T('✨',310,75,12)}<rect x="40" y="120" width="230" height="30" rx="6" fill="#8d6e63"/><rect x="40" y="110" width="230" height="16" rx="6" fill="#f8bbd0"/><rect x="48" y="150" width="8" height="30" fill="#5d4037"/><rect x="254" y="150" width="8" height="30" fill="#5d4037"/><ellipse cx="80" cy="104" rx="22" ry="10" fill="#fff"/><circle cx="84" cy="96" r="11" fill="#c98b5c"/><path d="M96 100H240V116H96Z" fill="#ce93d8"/>${kid(140,96,'#e91e63',true,1.6)}<ellipse cx="200" cy="40" rx="56" ry="28" fill="#fff" opacity=".9"/><circle cx="130" cy="78" r="6" fill="#fff"/>${T('🏰',185,52,30)}${T('👸',225,54,26)}`)
+];
+
+/* ============ COLOURING PAGES (300x220) ============ */
+const CP=[
+`<rect class="rg bg" x="1" y="1" width="298" height="140" fill="#fff"/><circle class="rg" cx="250" cy="40" r="22" fill="#fff"/><path class="rg" d="M40 58a16 16 0 0 1 26-12a20 20 0 0 1 36 4a14 14 0 0 1 4 24h-62a12 12 0 0 1-4-16z" fill="#fff"/><rect class="rg bg" x="1" y="141" width="298" height="78" fill="#fff"/><path class="rg" d="M150 30L150 112L92 112Z" fill="#fff"/><path class="rg" d="M156 40L156 112L200 112Z" fill="#fff"/><rect class="rg" x="150" y="24" width="6" height="100" fill="#fff"/><path class="rg" d="M156 24L182 31L156 38Z" fill="#fff"/><path class="rg" d="M40 122L260 122L228 164L72 164Z" fill="#fff"/><path class="rg" d="M40 122L260 122L254 132L46 132Z" fill="#fff"/><path class="rg" d="M60 192q14-12 30 0q-16 12-30 0zM90 192l10-8v16z" fill="#fff"/><path class="rg" d="M210 200q12-10 26 0q-14 10-26 0zM236 200l9-7v14z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="170" fill="#fff"/><rect class="rg bg" x="1" y="171" width="298" height="48" fill="#fff"/><circle class="rg" cx="40" cy="40" r="20" fill="#fff"/><rect class="rg" x="145" y="14" width="10" height="28" fill="#fff"/><path class="rg" d="M155 26Q190 0 222 18Q190 44 155 32Z" fill="#fff"/><ellipse class="rg" cx="150" cy="118" rx="72" ry="80" fill="#fff"/>${[[120,80],[170,90],[140,130],[185,140],[115,160],[160,175]].map(p=>`<circle class="rg" cx="${p[0]}" cy="${p[1]}" r="9" fill="#fff"/>`).join('')}<path class="rg" d="M240 200q10-20 30-14q-4 18-30 14z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="160" fill="#fff"/><rect class="rg bg" x="1" y="161" width="298" height="58" fill="#fff"/><circle class="rg" cx="110" cy="76" r="22" fill="#fff"/><circle class="rg" cx="160" cy="70" r="24" fill="#fff"/><circle class="rg" cx="200" cy="80" r="18" fill="#fff"/><path class="rg" d="M60 100L240 100L212 196L88 196Z" fill="#fff"/><ellipse class="rg" cx="150" cy="100" rx="92" ry="16" fill="#fff"/><path class="rg" d="M71 128L229 128L225 142L75 142Z" fill="#fff"/><path class="rg" d="M80 160L220 160L216 174L84 174Z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="218" fill="#fff"/><path class="rg" d="M0 182L300 168L300 196L0 210Z" fill="#fff"/><path class="rg" d="M126 170C40 166 26 60 86 36C128 24 146 76 112 98C98 118 128 140 140 160Z" fill="#fff"/><ellipse class="rg" cx="172" cy="138" rx="42" ry="32" fill="#fff"/><path class="rg" d="M146 126Q172 116 198 126L198 134Q172 124 146 134Z" fill="#fff"/><circle class="rg" cx="208" cy="100" r="25" fill="#fff"/><path class="rg" d="M196 80L200 62L212 78Z" fill="#fff"/><ellipse class="rg" cx="232" cy="130" rx="11" ry="13" fill="#fff"/><ellipse class="rg" cx="160" cy="168" rx="14" ry="6" fill="#fff"/><circle cx="214" cy="96" r="4" fill="#333"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="170" fill="#fff"/><rect class="rg bg" x="1" y="171" width="298" height="48" fill="#fff"/><path class="rg" d="M30 120Q30 200 100 200Q170 200 170 120Z" fill="#fff"/><ellipse class="rg" cx="100" cy="120" rx="70" ry="18" fill="#fff"/><ellipse class="rg" cx="112" cy="120" rx="22" ry="7" fill="#fff"/><path class="rg" d="M190 80L194 196Q230 208 266 196L270 80Z" fill="#fff"/><ellipse class="rg" cx="230" cy="80" rx="40" ry="12" fill="#fff"/><ellipse class="rg" cx="230" cy="80" rx="14" ry="5" fill="#fff"/><path class="rg" d="M192 136L268 136L268 148L192 148Z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="120" fill="#fff"/><circle class="rg" cx="250" cy="40" r="22" fill="#fff"/><path class="rg bg" d="M0 120L300 110L300 219L0 219Z" fill="#fff"/><path class="rg" d="M0 170L300 150L300 170L0 190Z" fill="#fff"/><path class="rg" d="M20 70L210 150L202 164L12 84Z" fill="#fff"/><path class="rg" d="M196 140L250 50L262 58L210 160Z" fill="#fff"/><path class="rg" d="M240 46h44v10h-44z" fill="#fff"/><path class="rg" d="M200 156L230 204L186 172Z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="218" fill="#fff"/><rect class="rg" x="30" y="8" width="240" height="12" fill="#fff"/><path class="rg" d="M70 20L80 20L80 110L70 110Z" fill="#fff"/><path class="rg" d="M220 20L230 20L230 110L220 110Z" fill="#fff"/><path class="rg" d="M40 110L260 110L240 190L60 190Z" fill="#fff"/><path class="rg" d="M40 110L260 110L256 124L44 124Z" fill="#fff"/><circle class="rg" cx="100" cy="140" r="16" fill="#fff"/><path class="rg" d="M114 132L220 132L216 168L116 168Z" fill="#fff"/><path class="rg" d="M140 40l6 12l13 2l-10 9l3 13l-12-7l-12 7l3-13l-10-9l13-2z" fill="#fff"/>`,
+`<rect class="rg bg" x="1" y="1" width="298" height="150" fill="#fff"/><rect class="rg bg" x="1" y="151" width="298" height="68" fill="#fff"/><path class="rg" d="M30 100L250 100L280 130L60 130Z" fill="#fff"/><path class="rg" d="M44 104L246 104L266 126L64 126Z" fill="#fff"/><rect class="rg" x="28" y="100" width="10" height="70" fill="#fff"/><rect class="rg" x="58" y="130" width="10" height="74" fill="#fff"/><rect class="rg" x="246" y="100" width="10" height="62" fill="#fff"/><rect class="rg" x="272" y="130" width="10" height="68" fill="#fff"/><ellipse class="rg" cx="90" cy="100" rx="30" ry="12" fill="#fff"/><path class="rg" d="M130 94L240 94L250 116L140 116Z" fill="#fff"/>`
+];
+
+/* ============ LESSON DATA ============ */
+// w: word, a: art key. Songs are written for this app (replace with textbook lines if you wish).
+const L=[
+{t:'పడవ',key:'పడవ',ka:'boat',letters:['ప','డ','వ'],col:'#e53935',
+ vocab:[['పలక','slate'],['పనస','jack'],['డప్పు','drum'],['డబ్బా','tin'],['వంకాయ','brinjal'],['వల','net'],['వడ','vada']],
+ boxes:['ప','డ','వ'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['3వ అక్షరం ఏమిటి?',[3]],['1, 2, 3 అక్షరాలు కలిపి చదవండి.',[1,2,3]],['3, 2 అక్షరాలు కలిపి చదవండి.',[3,2]]],
+ readW:[['పడవ','వడ','వల'],['పలక','వంకాయ','డబ్బా']],circ:['వ'],
+ sent:['మమత పడవ బొమ్మ గీసింది.','శివ కాగితం పడవ చేశాడు.','చెరువులో పడవ తేలుతోంది.','జాలరి పడవలో వల వేశాడు.'],
+ song:['పడవ పడవ పడవమ్మా','నీటి మీద నడవమ్మా','వాన చినుకుల వడిలోన','వయ్యారంగా సాగమ్మా','పచ్చని గట్టున పిల్లలము','పడవలు వదిలి ఆడేము','చిటపట చినుకుల తాళంలో','పాటలు పాడి మురిసేము'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో ఎవరెవరు ఉన్నారు?','పిల్లలు ఏం చేస్తున్నారు?','వర్షం పడినప్పుడు నువ్వు ఏం చేస్తావు?','నువ్వు పడవను ఎక్కడ చూశావు?'],
+ gaba:['పడవ పక్కన వడ,','వడ పక్కన పడవ,','పడవలో వడ – వడలో పడవ!'],
+ know:['కాగితం పడవ తయారీ',['ఒక దీర్ఘచతురస్రాకార కాగితం తీసుకోండి.','కాగితాన్ని పై నుంచి కిందకు సగానికి మడవండి.','పై రెండు మూలలను మధ్య వైపు త్రిభుజంలా మడవండి.','కింది అంచులను రెండు వైపులా పైకి మడవండి – టోపీ తయారైంది.','టోపీ మధ్యను తెరిచి చతురస్రంలా నొక్కండి.','కింది అంచులను మళ్ళీ పైకి మడిచి త్రిభుజం చేయండి.','మళ్ళీ తెరిచి చతురస్రం చేయండి.','పై రెండు కొనలను మెల్లగా బయటకు లాగండి – పడవ సిద్ధం! ⛵'],'⚠️ నీటి దగ్గర పెద్దవారితో కలిసి మాత్రమే ఆడండి.'],
+ value:['నదిని దాటాలంటే మనం దేనిని ఉపయోగిస్తాం?',['⛵ పడవ','🏍️ బైకు','🚲 సైకిలు']]},
+{t:'చందమామ రావే',key:'పనస',ka:'jack',letters:['న','స'],col:'#1e88e5',
+ vocab:[['పరుపు','mattress'],['పటం','map'],['నంది','nandi'],['నక్క','fox'],['సంచి','bag'],['సపోట','sapota']],
+ boxes:['ప','డ','వ','న','స'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['4వ అక్షరం ఏమిటి?',[4]],['5వ అక్షరం ఏమిటి?',[5]],['1, 4, 5 అక్షరాలు కలిపి చదవండి.',[1,4,5]],['3, 5 అక్షరాలు కలిపి చదవండి.',[3,5]]],
+ readW:[['వస','పస','పన'],['నస','వడ','పడవ'],['పనస','పసపస','నవనవ']],circ:['న','స'],
+ sent:['రవి పనస తొనలు తిన్నాడు.','రవి పనస గింజ నాటాడు.','పనస పండు తియ్యగా ఉంది.'],
+ song:['చందమామ రావయ్యా','చల్లని వెన్నెల తేవయ్యా','పనస తొనలు తెచ్చాను','పంచుకుని తిందామయ్యా','నక్క మామ వచ్చింది','నంది బావ వచ్చింది','సపోట పండు తీసుకుని','సంబరంగా ఆడిందీ'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో ఆకాశంలో ఏమి కనిపిస్తోంది?','చందమామ ఎప్పుడు కనిపిస్తాడు?','నీకు ఇష్టమైన పండు ఏది?'],
+ story:['హరి, రాము మంచి స్నేహితులు. ఇద్దరూ కలిసి బజారుకు వెళ్ళారు. దారిలో ఒక పండ్ల దుకాణం కనిపించింది. అక్కడ పనస, జామ, అరటి, అనాస పండ్లు ఉన్నాయి. రాము పనస తొనలు కొన్నాడు. హరి అనాస పండు కొన్నాడు. పండ్లు తినడం ఆరోగ్యానికి మంచిదని తెలుసుకున్నారు.',
+  [['కథలోని స్నేహితుల పేర్లు ఏమిటి?',['హరి, రాము','రాజు, రవి','సూరి, గిరి']],['దారిలో ఏ దుకాణం కనిపించింది?',['పండ్లు','కూరగాయలు','ఆటబొమ్మలు']],['పండ్లు తినడం వలన కలిగే లాభం ఏమిటి?',['ఆరోగ్యం','అనారోగ్యం','బలహీనత']]]],
+ gaba:['పనస పండు పసుపు తొన,','పసుపు తొన పనస పండు!'],
+ know:['పనస చెట్టు గురించి తెలుసుకుందాం',['పనస చెట్టు వేడి, తేమ ఎక్కువగా ఉండే ప్రాంతాలలో బాగా పెరుగుతుంది.','పనస కాయలు చెట్టు కాండానికి, పెద్ద కొమ్మలకు కాస్తాయి.','పనస పండు చాలా పెద్దది, బరువుగా ఉంటుంది.','లోపలి తొనలు పసుపు రంగులో తియ్యగా ఉంటాయి.','పనస గింజలను ఉడికించి తింటారు.']],
+ value:['పండు తినే ముందు ఏం చేయాలి?',['నీటితో కడగాలి','కింద పడేయాలి','దాచిపెట్టాలి']]},
+{t:'మేలుకొలుపు',key:'గంప',ka:'basket',letters:['గ','ం'],col:'#43a047',
+ vocab:[['గంట','bell'],['గంగాళం','gangalam'],['పంజరం','cage'],['పందిరి','pandal']],
+ boxes:['గ','గం','ప','పం','డ'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['4వ అక్షరం ఏమిటి?',[4]],['2, 3 అక్షరాలు కలిపి చదవండి.',[2,3]],['1, 5, 3 అక్షరాలు కలిపి చదవండి.',[1,5,3]],['4, 5, 1 అక్షరాలు కలిపి చదవండి.',[4,5,1]]],
+ readW:[['నగ','పగ','పస'],['గంప','వంగ','వనం'],['గడగడ','నవనవ','గసగస'],['పండడం','వండడం','వంగడం']],circ:['గ'],
+ sent:['గంప కింద కోడి ఉంది.','గంపలో పండ్లు ఉన్నాయి.','అమ్మ గంపలో పువ్వులు తెచ్చింది.'],
+ song:['కొక్కొరొకో కోడి కూసె','తెల్లవారె లేవండి','గంపలోన పువ్వులు','గంపలోన పండ్లు','గంట మోగె బడిలోన','గబగబ లేచి రండి','పందిరి మీద పిట్టలు','పాటలు పాడెను వినండి'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో ఎవరెవరు ఏం చేస్తున్నారు?','కోడి ఎప్పుడు కూస్తుంది?','నువ్వు ఉదయం లేచి ఏమేమి చేస్తావు?','గంపలో ఏమేమి పెడతారు?'],
+ gaba:['గంప కింద గంగ కోడి,','గంగ కోడి గంప కింద!'],
+ know:['గంపను ఎలా తయారు చేస్తారు?',['గంపను ఎక్కువగా వెదురుతో అల్లుతారు.','వెదురు కర్రను సన్నని బద్దలుగా చీలుస్తారు.','బద్దలను నీటిలో నానబెట్టి మెత్తగా చేస్తారు.','ముందుగా అడుగు భాగం అల్లి, తరువాత చుట్టూ పైకి అల్లుతారు.','చివరగా అంచును గట్టిగా చుట్టి కడతారు.']],
+ value:['ఉదయం లేవగానే ఏం చేయాలి?',['పళ్ళు తోముకోవాలి','మళ్ళీ పడుకోవాలి','టీవీ చూడాలి']]},
+{t:'ఉడత! ఉడత! హూచ్!',key:'ఉడత',ka:'squirrel',letters:['ఉ','త'],col:'#fb8c00',
+ vocab:[['ఉల్లి','onion'],['ఉంగరం','ring'],['తల','head'],['తలుపు','door']],
+ boxes:['ఉ','డ','త','ప','డ','వ'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['3వ అక్షరం ఏమిటి?',[3]],['1, 2, 3 అక్షరాలు కలిపి చదవండి.',[1,2,3]],['4, 5, 6 అక్షరాలు కలిపి చదవండి.',[4,5,6]]],
+ readW:[['తడ','వడ','గడ'],['సంత','వంత','గంత'],['సగం','సంతసం','పంతం'],['ఉండ','తడవడం','నడపడం']],circ:['త'],
+ sent:['ఉడత జామపండును తింటున్నది.','ఉడత చేతిలో సంచి ఉంది.','చెట్టు మీద ఉడత గెంతుతోంది.'],
+ song:['ఉడత ఉడత ఎక్కడికి?','చెట్టు కొమ్మ పైకి','ఉడత ఉడత ఏం తిన్నావ్?','జామపండు ముక్క','ఉడత ఉడత ఆడదామా?','ఉరుకుతూ గెంతుతూ','చారల ఉడత చక్కని ఉడత','మా తోటకు రావమ్మా'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో పిల్లలు ఏం చేస్తున్నారు?','ఉడతలు ఎక్కడ ఉన్నాయి?','ఉడత ఏమేమి తింటుంది?'],
+ story:['ఒక రోజు పిల్లలు అందరూ కలిసి ఆడుకోవడానికి తోటకు వెళ్ళారు. తోటలో రకరకాల చెట్లు ఉన్నాయి. ఒక చెట్టు పై నుండి మరొక చెట్టు పైకి ఉడతలు గెంతుతూ తిరుగుతున్నాయి. అది చూసిన పిల్లలు కూడా ఉడతల వలె గెంతుతూ రోజంతా సంతోషంగా ఆడుకున్నారు.',
+  [['పిల్లలు ఆడుకోవడానికి ఎక్కడికి వెళ్ళారు?',['తోటకు','ఆటస్థలానికి','ఊరి చివరకు']],['పిల్లలు ఎవరివలె గెంతుతూ ఆడుకున్నారు?',['ఉడత','కోతి','జింక']],['ఉడతలు ఎక్కడ తిరుగుతున్నాయి?',['చెట్లపై','కొండపై','నేలపై']]]],
+ gaba:['ఉడత ఉరికి ఉసిరి తిన్నది,','ఉసిరి తిని ఉడత ఉరికింది!'],
+ know:['ఉడత ఆహారం – అలవాట్లు',['ఉడత గింజలు, పండ్లు, కాయలు తింటుంది.','ముందు కాళ్ళతో ఆహారాన్ని పట్టుకుని తింటుంది.','మన ఉడత వీపు మీద చారలు ఉంటాయి.','చెట్ల మీద గూడు కట్టుకుని ఉంటుంది.','గుబురు తోక చెట్లపై గెంతేటప్పుడు సహాయపడుతుంది.']],
+ value:['ఉడతను చూసినప్పుడు ఏం చేయాలి?',['దూరం నుంచి చూడాలి','రాళ్ళు విసరాలి','పట్టుకోవాలి']]},
+{t:'తకధిమి తోం',key:'తబల',ka:'tabla',letters:['బ','ల'],col:'#8e24aa',
+ vocab:[['బడి','school'],['బంతి','ball'],['లడ్డు','laddu'],['లవంగం','clove']],
+ boxes:['త','బ','ల'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['3వ అక్షరం ఏమిటి?',[3]],['1, 3 అక్షరాలు కలిపి చదవండి.',[1,3]],['3, 2, 3, 2 అక్షరాలు కలిపి చదవండి.',[3,2,3,2]]],
+ readW:[['తల','లత','తబల'],['బండ','బలపం','బడబడ'],['తలగడ','తడవడం','తడపడం'],['లవం','లవంగం','గడగడ']],circ:['బ'],
+ sent:['నాన్న తబల కొనిచ్చాడు.','సలీం తబల వాయించాడు.','తబల తాళం బాగుంది.'],
+ song:['తకధిమి తకధిమి తబల','తాళం వేసే తబల','డుం డుం డుం డుం డప్పు','ఢంకా మోగే డోలు','పీ పీ పీ పీ సన్నాయి','కుయ్ కుయ్ వేణువు పాట','అందరు కలిసి ఆడండి','ఆనందంగా పాడండి'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో పిల్లలు ఏం చేస్తున్నారు?','చిత్రంలో ఏయే సంగీత వాయిద్యాలు ఉన్నాయి?','నీకు ఏ వాయిద్యం అంటే ఇష్టం?','పండుగలకు మీ ఊరిలో ఏ వాయిద్యాలు వాయిస్తారు?'],
+ gaba:['తబల తాళం తకధిమి,','తకధిమి తాళం తబల!'],
+ know:['సంగీత వాయిద్యాలు',['కొట్టి వాయించేవి – తబల, మృదంగం, డప్పు, డోలు','ఊది వాయించేవి – వేణువు, సన్నాయి, నాదస్వరం','తీగలు మీటి వాయించేవి – వీణ, వయోలిన్, గిటార్','మెట్లు నొక్కి వాయించేవి – హార్మోనియం, కీబోర్డ్']],
+ value:['తబలను ఎలా వాయిస్తారు?',['చేతులతో','కాళ్ళతో','నోటితో']]},
+{t:'అరక',key:'అరక',ka:'plough',letters:['అ','ర','క'],col:'#6d4c41',
+ vocab:[['అద్దం','mirror'],['అరటి','banana'],['రంపం','saw'],['రథం','chariot'],['కప్ప','frog'],['కవ్వం','churn']],
+ boxes:['అ','ర','క'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['3వ అక్షరం ఏమిటి?',[3]],['1, 2 అక్షరాలు కలిపి చదవండి.',[1,2]],['3, 2, 3, 2 అక్షరాలు కలిపి చదవండి.',[3,2,3,2]]],
+ readW:[['అల','కల','వల'],['అరక','పరక','నలక'],['కడప','కడవ','కలప'],['రకం','రసం','రంపం'],['కరకర','గరగర','అడగడం']],circ:['అ','ర','క'],
+ sent:['రైతు అరకతో పొలం వెళ్ళాడు.','రైతు అరకతో పొలం దున్నుతున్నాడు.','ఎద్దులు అరకను లాగుతున్నాయి.'],
+ song:['అరక పట్టి రైతన్న','పొలం దున్నె రైతన్న','ఎద్దుల జత ముందర','అరక వెనుక రైతన్న','విత్తనాలు చల్లి','నీళ్ళు పెట్టి కాచి','పచ్చని పంట పండించె','మనకు అన్నం అందించె'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో ఎవరెవరు ఏం చేస్తున్నారు?','అరకను ఏ జంతువులు లాగుతాయి?','రైతు పొలంలో ఏమేమి పనులు చేస్తాడు?'],
+ story:['కమలాపురం అనే ఊరిలో రైతులందరూ అరకతో పొలం దున్ని జీవించేవారు. కానీ అంకయ్య, రంగయ్య అనే రైతులు ట్రాక్టర్‌తో పొలం దున్ని పంటలు పండించేవారు. అవసరమైనప్పుడు తోటి రైతులకు కూడా ట్రాక్టర్‌తో సాయం చేసేవారు. ఆ ఊరు పచ్చని పంట పొలాలతో అందంగా ఉండేది.',
+  [['కథలో ఉన్న ఊరు పేరేమిటి?',['కమలాపురం','రంగాపురం','అమలాపురం']],['అంకయ్య, రంగయ్య దేనితో పొలం దున్నేవారు?',['ట్రాక్టర్','లారీ','అరక']],['ఆ ఊరు వేటితో అందంగా ఉంది?',['పంట పొలాలు','తోటలు','భవనాలు']]]],
+ gaba:['అరక రంపం కప్ప కవ్వం,','కవ్వం కప్ప రంపం అరక!'],
+ know:['పొలం పనుల పరికరాలు',['అరక (నాగలి) – పొలం దున్నడానికి','పార – మట్టి తవ్వడానికి','కొడవలి – పంట కోయడానికి','గునపం – గుంతలు తవ్వడానికి','ట్రాక్టర్ – త్వరగా దున్నడానికి','మోటారు – పొలానికి నీళ్ళు పెట్టడానికి']],
+ value:['మనకు అన్నం పండించేది ఎవరు?',['రైతు','డాక్టరు','పోలీసు']]},
+{t:'ఊహల ఊయల',key:'ఊయల',ka:'cradle',letters:['ఊ','య'],col:'#00897b',
+ vocab:[['ఊడ','banyan'],['ఊరు','village'],['యముడు','yama'],['యంత్రం','machine']],
+ boxes:['ఊ','య','ల','త','డ'],bq:[['1వ అక్షరం ఏమిటి?',[1]],['2వ అక్షరం ఏమిటి?',[2]],['1, 2, 3 అక్షరాలు కలిపి చదవండి.',[1,2,3]],['4, 3 అక్షరాలు కలిపి చదవండి.',[4,3]],['1, 5 అక్షరాలు కలిపి చదవండి.',[1,5]]],
+ readW:[['ఊక','ఊల','ఊతం'],['ఊయల','ఊగడం','ఊడవడం'],['ఉలవ','లయం','వలయం'],['ఉండడం','ఉతకడం','ఉడకడం']],circ:['ఊ'],
+ sent:['అమ్మ పాపను ఊయలలో పడుకోబెట్టింది.','ఊయలలో పాప నిదురపోతుంది.','తోటలో ఊయల ఊగుదాం.'],
+ song:['ఊయల ఊయల ఊగుదాం','ఊహల లోకం చూద్దాం','ముందుకు వెనుకకు ఊయల','మబ్బుల దాకా ఊయల','కోతి బావ చూసెను','పిల్లి పాప నవ్వెను','చిట్టి పాప ఊయల','చిరునవ్వుల ఊయల'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో ఎవరెవరు ఉన్నారు?','కోతులు ఏం చేస్తున్నాయి?','ఊయల మీద ఎవరు ఊగుతున్నారు?','నువ్వు ఎప్పుడైనా ఊయల ఊగావా?'],
+ gaba:['ఊయల ఊగే ఊరి పాప,','ఊరి పాప ఊగే ఊయల!'],
+ know:['ఊయల ఊగేటప్పుడు జాగ్రత్తలు',['తాళ్ళను రెండు చేతులతో గట్టిగా పట్టుకోవాలి.','ఒకరి తరువాత ఒకరు వరుసగా ఊగాలి.','ఊగే ఊయల ముందు, వెనుక నిలబడకూడదు.','ఊయల మీద నిలబడి ఊగకూడదు.','ఊయల పూర్తిగా ఆగిన తరువాతే దిగాలి.']],
+ value:['ఊయల ఊగేటప్పుడు ఏం చేయాలి?',['గట్టిగా పట్టుకోవాలి','నిలబడి ఊగాలి','చేతులు వదలాలి']]},
+{t:'బావా బావా పన్నీరు',key:'మంచం',ka:'cot',letters:['మ','చ'],col:'#c2185b',
+ vocab:[['మందారం','hibiscus'],['మంట','fire'],['చక్రం','wheel'],['చదరం','chess']],
+ boxes:['మ','మం','చ','చం','క','కం'],bq:[['2వ అక్షరం ఏమిటి?',[2]],['4వ అక్షరం ఏమిటి?',[4]],['6వ అక్షరం ఏమిటి?',[6]],['2, 4 అక్షరాలు కలిపి చదవండి.',[2,4]],['6, 4 అక్షరాలు కలిపి చదవండి.',[6,4]],['3, 5, 3, 5 అక్షరాలు కలిపి చదవండి.',[3,5,3,5]]],
+ readW:[['రమ','మర','మనం'],['మంచం','కంచం','మరక'],['కమలం','కవచం','అమల'],['చలనం','వచనం','సమయం'],['మడత','మడమ','చకచక']],circ:['మ','చ'],
+ sent:['తాత నవారు మంచంపై కూర్చున్నాడు.','మేరి మంచం మీద పడుకుంది.','మంచం మీద పరుపు ఉంది.'],
+ song:['బావా బావా రావయ్యా','పందిరి కింద కూర్చోవయ్యా','మంచం మీద పరుపు వేసి','చల్లని గాలి కాయవయ్యా','మందారాల మాల వేసి','మంచి పాటలు పాడవయ్యా','చక చక చక నడిచి వచ్చి','చక్కని కథలు చెప్పవయ్యా'],
+ talk:['గేయం పాడండి, అభినయించండి.','చిత్రంలో అమ్మ ఏం చేస్తోంది?','నువ్వు రాత్రి ఎక్కడ నిద్రపోతావు?','నీకు ఇష్టమైన కథ ఏది?'],
+ story:['మమతకు తన చిన్న మంచం అంటే చాలా ఇష్టం. పగలంతా ఆటలు ఆడి అలసిపోయిన మమతను రాత్రి అమ్మ కథలు చెప్పి మంచం మీద నిద్రపుచ్చేది. మంచం మమతకు మిత్రుని వలె ఉండేది. మమత ప్రతి ఉదయం నవ్వుతూ నిద్ర లేచేది.',
+  [['ఈ కథలో బాలిక పేరేమిటి?',['మమత','సమత','మహిత']],['మమతకు కథలు చెప్పి నిద్రపుచ్చేది ఎవరు?',['అమ్మ','అమ్మమ్మ','నాన్నమ్మ']],['మమతకు మిత్రునివలె ఉండేది ఏది?',['మంచం','బొమ్మ','కంచం']]]],
+ gaba:['మంచం మీద మామిడి,','మామిడి కింద మంచం!'],
+ know:['మంచం తయారీకి వాడే వస్తువులు',['చెక్క లేదా ఇనుముతో కోళ్ళు, చట్రం చేస్తారు.','చట్రం మీద నవారు లేదా నులక తాడుతో అల్లుతారు.','మంచం మీద పరుపు, దిండు, దుప్పటి వేస్తారు.','మంచాన్ని శుభ్రంగా ఉంచుకోవాలి.']],
+ value:['రాత్రి త్వరగా నిద్రపోతే ఏమవుతుంది?',['ఉదయం హుషారుగా ఉంటాం','ఆలస్యంగా లేస్తాం','జబ్బు చేస్తుంది']]}
+];
+const PADYAM=[
+ ['గంగిగోవు పాలు గరిటెడైనను చాలు','కడివెడైన నేమి ఖరము పాలు','భక్తి కలుగు కూడు పట్టెడైనను చాలు','విశ్వదాభిరామ వినురవేమ!'],
+ ['మేడిపండు చూడ మేలిమై యుండును','పొట్ట విప్పి చూడ పురుగులుండు','పిరికివాని మదిని బింకమీలాగురా','విశ్వదాభిరామ వినురవేమ!'],
+ ['ఉప్పు కప్పురంబు నొక్క పోలిక నుండు','చూడ చూడ రుచుల జాడ వేరు','పురుషులందు పుణ్యపురుషులు వేరయా','విశ్వదాభిరామ వినురవేమ!'],
+ ['తల్లిదండ్రుల మీద దయలేని పుత్రుండు','పుట్టనేమి వాడు గిట్టనేమి','పుట్టలోని చెదలు పుట్టవా గిట్టవా','విశ్వదాభిరామ వినురవేమ!']
+];
+const ALLL=['ప','డ','వ','న','స','గ','ఉ','త','బ','ల','అ','ర','క','ఊ','య','మ','చ'];
+const VOW=['అ','ఆ','ఇ','ఈ','ఉ','ఊ','ఋ','ఎ','ఏ','ఐ','ఒ','ఓ','ఔ','అం','అః','ం','ః'];
+const CONS=['క','ఖ','గ','ఘ','ఙ','చ','ఛ','జ','ఝ','ఞ','ట','ఠ','డ','ఢ','ణ','త','థ','ద','ధ','న','ప','ఫ','బ','భ','మ','య','ర','ల','వ','శ','ష','స','హ','ళ','క్ష','ఱ'];
+
+/* ============ AUDIO / STARS ============ */
+let muted=false,teVoice=null,songTok=0,actx;
+function loadVoices(){try{const v=speechSynthesis.getVoices();teVoice=v.find(x=>/^te/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function speak(t,onend,keep){if(!keep){songTok++;clearSongMark()}
+ if(muted||!t||!('speechSynthesis' in window)){onend&&setTimeout(onend,300);return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='te-IN';if(teVoice)u.voice=teVoice;u.rate=.8;
+  if(onend){let d=false;const f=()=>{if(!d){d=true;onend()}};u.onend=f;u.onerror=f}speechSynthesis.speak(u)}catch(e){onend&&onend()}}
+function tone(f,d,type,delay){if(muted)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+(delay||0);g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.start(t);o.stop(t+d)}catch(e){}}
+let ST={};try{ST=JSON.parse(localStorage.getItem('tl1_stars')||'{}')}catch(e){}
+const lessonStars=i=>ST[i]||0;
+const totalStars=()=>Object.values(ST).reduce((a,b)=>a+b,0);
+function addStar(){ST[ci]=(ST[ci]||0)+1;$('#starN').textContent=ST[ci];try{localStorage.setItem('tl1_stars',JSON.stringify(ST))}catch(e){}}
+function good(){tone(660,.15);tone(880,.25,'sine',.12);addStar();burst()}
+function bad(){tone(180,.3,'square')}
+function shake(el){el.classList.remove('no');void el.offsetWidth;el.classList.add('no');bad()}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',1800)}
+function burst(){const em=['⭐','🎉','✨','🌟'];for(let i=0;i<10;i++){const s=document.createElement('span');s.className='fly';s.textContent=em[i%4];$('#stage').appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*600}px,${(Math.random()-.5)*500}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),1000)}}
+function praise(){good();speak('చాలా బాగుంది');toast('చాలా బాగుంది! ⭐')}
+function toggleMute(){muted=!muted;document.querySelectorAll('.mute').forEach(b=>b.textContent=muted?'🔇':'🔊');if(muted)try{speechSynthesis.cancel()}catch(e){}}
+
+/* ============ LANDSCAPE STAGE ============ */
+let skipRotate=false;
+function fit(){const w=innerWidth,h=innerHeight,portrait=h>w&&w<900;
+ $('#rotate').style.display=(portrait&&!skipRotate)?'flex':'none';
+ const s=Math.min(w/1600,h/900);$('#stage').style.transform=`translate(-50%,-50%) scale(${s})`}
+addEventListener('resize',()=>{fit();if($('#v-write').classList.contains('on'))sizeCanvas()});
+addEventListener('orientationchange',()=>setTimeout(fit,300));
+function fsLand(){const d=document.documentElement;const p=d.requestFullscreen?d.requestFullscreen():d.webkitRequestFullscreen?d.webkitRequestFullscreen():null;
+ const lock=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};if(p&&p.then)p.then(lock).catch(()=>{});else lock();skipRotate=true;setTimeout(fit,400)}
+function fs(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else fsLand()}
+fit();
+
+/* ============ SCREENS ============ */
+function show(id){stopSong();document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));$('#'+id).classList.add('on')}
+function goHome(){buildHome();show('home')}
+function buildHome(){
+ $('#starAll').textContent=totalStars();
+ $('#homeGrid').innerHTML=L.map((l,i)=>`<div class="tile" onclick="openLesson(${i})" style="border-color:${l.col}33"><span class="num" style="background:${l.col}">${i+1}</span><span class="st">⭐ ${lessonStars(i)}</span>${ART[l.ka]}<div class="nm big" style="color:${l.col}">${l.t}</div><div class="lt">అక్షరాలు: ${l.letters.join(', ')}</div></div>`).join('')+
+ `<div class="tile" onclick="openPadyam()"><span class="num" style="background:#f57c00">✦</span>${emo('📜')}<div class="nm big" style="color:#e65100">పద్య రత్నాలు</div><div class="lt">వేమన పద్యాలు</div></div>
+  <div class="tile" onclick="openNumbers()"><span class="num" style="background:#0288d1">#</span><svg viewBox="0 0 120 100"><text x="60" y="78" font-size="62" text-anchor="middle" fill="#d50000" font-weight="800">౧౨౩</text></svg><div class="nm big" style="color:#0277bd">తెలుగు అంకెలు</div><div class="lt">౧ నుండి ౧౦ వరకు</div></div>`;
+}
+
+/* ============ LESSON ENGINE ============ */
+let ci=0,cur=null,WW=[],ri=0;
+const MENU=[['read','📖','పాఠం చదవండి','#ff9800'],['letters','అ','అక్షరాలు నేర్చుకోండి','#2e7d32'],['words','పడ','పదాలు నేర్చుకోండి','#1565c0'],['song','🎵','గేయం వినండి','#e91e63'],['act','📋','పాఠ్య క్రియలు','#43a047'],['games','🎮','ఆటలు','#7b1fa2'],['write','✏️','రాయడం అభ్యాసం','#fb8c00'],['color','🎨','రంగులు వేయండి','#5c6bc0'],['quiz','🏆','పరీక్ష (క్విజ్)','#8e24aa']];
+const BG=['#fff3e0','#e8f5e9','#e3f2fd','#fce4ec','#f1f8e9','#f3e5f5','#fff8e1','#e8eaf6','#f3e5f5'];
+$('#nav').innerHTML=MENU.map((m,i)=>`<button id="n-${m[0]}" style="background:${BG[i]}" onclick="go('${m[0]}')"><i style="background:${m[3]}">${m[1]}</i>${m[2]}</button>`).join('');
+function go(v){stopSong();document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));$('#v-'+v).classList.add('on');document.querySelectorAll('nav button').forEach(e=>e.classList.remove('on'));$('#n-'+v).classList.add('on');
+ if(v==='write'){renderChips();setTimeout(sizeCanvas,30)}$('#main').scrollTop=0}
+function nextLesson(d){openLesson((ci+d+L.length)%L.length)}
+function openLesson(i){ci=i;cur=L[i];
+ WW=[{w:cur.key,a:cur.ka},...cur.vocab.map(v=>({w:v[0],a:v[1]}))];
+ $('#hN').textContent=`పాఠం - ${i+1}`;$('#hT').textContent=cur.t;$('#starN').textContent=lessonStars(i);
+ ri=0;$('#strip').innerHTML=WW.map((o,k)=>`<div class="sc" id="sc${k}" onclick="ri=${k};renderRead(1)">${ART[o.a]}<div class="t">${colorWord(o.w)} <span style="font-size:18px">🔊</span></div></div>`).join('');
+ renderRead(0);
+ $('#lBtns').innerHTML=cur.letters.map((l,k)=>`<button id="lb${k}" style="background:${PAL[k]}" onclick="renderLetter(${k},1)">${l}</button>`).join('');renderLetter(0);
+ $('#wGrid').innerHTML=WW.map((o,k)=>`<div class="wc" onclick="wordDetail(${k})">${ART[o.a]}<div class="t">${colorWord(o.w)}</div></div>`).join('');
+ $('#wDetail').innerHTML='పదం మీద నొక్కండి – వినండి, అక్షరాలుగా విడదీసి చూడండి.';
+ buildSong();
+ $('#actTabs').innerHTML=ACT.map(a=>`<button id="at-${a[0]}" onclick="act('${a[0]}')">${a[1]}</button>`).join('');act('talk');
+ $('#gameTabs').innerHTML=GT.map(g=>`<button id="gt-${g[0]}" onclick="game('${g[0]}')">${g[1]}</button>`).join('');game('match');
+ guide=cur.letters[0];clearDraw();
+ resetColor();
+ $('#knowBox').innerHTML=`<b style="font-size:26px;color:#c2185b">💡 ఇది కూడా తెలుసుకోండి – ${cur.know[0]}</b><ol class="steps">${cur.know[1].map((s,k)=>`<li><span style="flex:1">${s}</span><button class="spk s" onclick="speak(cur.know[1][${k}])">🔊</button></li>`).join('')}</ol>${cur.know[2]?`<p style="color:#c62828;font-weight:700;font-size:22px;margin:8px 0 0">${cur.know[2]}</p>`:''}`;
+ startQuiz();show('lesson');go('read');}
+
+/* read */
+const curL1=()=>aks(WW[ri].w)[0][0];
+function renderRead(sp){const o=WW[ri];const f=aks(o.w)[0];$('#rL').textContent=f;$('#rL').style.color=cur.col;$('#rW').innerHTML=colorWord(o.w);$('#rP').innerHTML=ART[o.a];
+ document.querySelectorAll('.sc').forEach((e,k)=>e.classList.toggle('on',k===ri));const s=$('#sc'+ri);if(s)s.scrollIntoView({block:'nearest',inline:'center'});if(sp)speak(o.w)}
+const curL1fix=()=>aks(WW[ri].w)[0];
+function slide(d){ri=(ri+d+WW.length)%WW.length;renderRead(1)}
+function openOutcomes(){const l=cur.letters.join(', ');
+ $('#modalIn').innerHTML=`<h3 style="margin-top:0;color:#c2185b;font-size:28px">పాఠం ${ci+1} – ${cur.t} : అభ్యసన ఫలితాలు</h3>
+ <ul style="line-height:1.8"><li>గేయాన్ని రాగంతో, అభినయంతో పాడగలరు. (CG9)</li><li>పాఠ్యాంశ చిత్రం, సన్నివేశ చిత్రాల గురించి మాట్లాడగలరు. (CG9)</li><li>${l} ధ్వనులను ఆ అక్షరాలతో జోడించగలరు. (CG10)</li><li>${l} అక్షరాలతో కూడిన పదాలు చదవగలరు, రాయగలరు. (CG10)</li><li>“${cur.key}” బొమ్మ గీసి రంగులు వేయగలరు. (CG12)</li><li>గబగబ పలకండి, ఇది కూడా తెలుసుకోండి. (CG9, CG12)</li></ul>
+ <table class="dm"><tr><th>రంగం</th><th>యాప్‌లో కృత్యం</th></tr><tr><td>1. శారీరక అభివృద్ధి</td><td>అభినయ గేయం, రాయడం అభ్యాసం, బొమ్మ గీయడం, రంగులు</td></tr><tr><td>2. మేధోభివృద్ధి</td><td>అక్షరాలు, ఆటలు, గళ్ళలో అక్షరాలు, క్విజ్</td></tr><tr><td>3. సామాజిక భావోద్వేగ నైతిక</td><td>బృంద గానం, కథ, విలువల ప్రశ్న</td></tr><tr><td>4. భాషాభివృద్ధి</td><td>చిత్రం గురించి మాట్లాడటం, పదాలు చదవడం, రాయడం</td></tr><tr><td>5. సౌందర్యాత్మక సాంస్కృతిక</td><td>రాగంతో పాడటం, బొమ్మ, రంగులు</td></tr></table>
+ <div class="center" style="margin-top:12px"><button class="btn" onclick="$('#modal').style.display='none'">మూసివేయండి</button></div>`;$('#modal').style.display='flex'}
+
+/* letters */
+let curLet='';
+function renderLetter(k,sp){const l=cur.letters[k];curLet=l;cur.letters.forEach((_,j)=>$('#lb'+j).classList.toggle('on',j===k));
+ const ws=WW.filter(o=>l==='ం'?o.w.includes('ం'):o.w.startsWith(l));
+ const tag=l==='ం'?'‘ం’ (సున్నా) ఉన్న పదాలు':`‘${l}’ తో మొదలయ్యే పదాలు`;
+ $('#lDetail').innerHTML=`<div class="card center"><div class="lrow"><span class="big" style="font-size:140px;color:${PAL[k]};line-height:1.1">${l}</span><button class="spk" onclick="speak(say(curLet))">🔊</button></div>
+ <p style="font-weight:700;margin:4px 0 12px;font-size:24px">${tag}</p><div class="grid">${ws.map(o=>`<div class="wc" onclick="speak('${o.w}')">${ART[o.a]}<div class="t">${colorWord(o.w)}</div></div>`).join('')}</div></div>
+ <div class="card"><p style="font-weight:700;margin:0 0 10px;color:#6a1b9a;font-size:24px">🔎 వర్ణమాలలో ‘${l}’ ను వెతికి నొక్కండి.</p><div class="varna">${[...VOW,...CONS].map(c=>`<button onclick="varTap(this)">${c}</button>`).join('')}</div></div>`;
+ if(sp)speak(say(l))}
+function varTap(el){if(el.textContent===curLet){el.classList.add('ok');good();speak(say(curLet))}else shake(el)}
+
+/* words */
+function wordDetail(k){const o=WW[k];speak(o.w);const p=aks(o.w);
+ $('#wDetail').innerHTML=`<div style="display:flex;gap:20px;align-items:center;justify-content:center"><div style="width:180px">${ART[o.a]}</div><div><div class="big" style="font-size:72px;font-weight:800">${colorWord(o.w)} <button class="spk s" onclick="speak(WW[${k}].w)">🔊</button></div>
+ <div class="boxes">${p.map((x,j)=>`<div class="bx"><button onclick="speak('${x}')">${x}</button><div>${j+1}</div></div>`).join('')}</div></div></div>`;$('#main').scrollTop=0}
+
+/* song */
+function tapWords(text,target){return text.split(' ').map(t=>`<span class="tw" data-ok="${t.startsWith(target)?1:0}" onclick="twTap(this)">${t}</span>`).join(' ')}
+function twTap(el){if(el.dataset.ok==='1'){if(!el.classList.contains('circ')){el.classList.add('circ');good();twCount(el)}}else shake(el)}
+function twCount(el){const c=el.closest('[data-tw]');if(!c)return;const t=c.querySelectorAll('.tw[data-ok="1"]').length,d=c.querySelectorAll('.tw.circ').length;const out=document.getElementById(c.dataset.tw);if(out)out.textContent=`(${d} / ${t})`;if(d===t){toast('అన్నీ కనుగొన్నారు! 🎉');speak('శభాష్')}}
+function buildSong(){const pd=PADYAM[ci%4];
+ $('#songBox').innerHTML=`<div class="card"><div class="center"><b style="font-size:30px;color:#c2185b">${cur.t} – గేయం</b><br>
+  <button class="btn" style="background:#43a047" onclick="playSong()">▶ పాడండి</button><button class="btn" style="background:#e53935" onclick="stopSong()">⏹ ఆపండి</button></div>
+  <p class="center" style="color:#6a1b9a;font-weight:700;font-size:22px">గేయంలో “${cur.key}” పదాన్ని నొక్కి సున్నా ‘◯’ చుట్టండి. <span class="cnt" id="songCnt"></span></p>
+  <div class="song center" id="song" data-tw="songCnt" style="columns:2">${cur.song.map((l,k)=>`<div><span class="ln" id="ln${k}">${tapWords(l,cur.key)}</span></div>`).join('')}</div></div>
+  <div class="ex"><div class="card"><b style="font-size:24px;color:#c2185b">📜 పద్యం పాడుదాం</b> <button class="spk s" onclick="speak(PADYAM[ci%4].join(' '))">🔊</button><div class="song" style="font-size:24px;line-height:1.75;margin-top:6px">${pd.map(l=>`<div>${l}</div>`).join('')}</div><div style="text-align:right;color:#777;font-size:20px">– వేమన</div></div>
+  <div class="card"><b style="font-size:24px;color:#c2185b">👅 గబగబ పలకండి</b> <button class="spk s" onclick="speak(cur.gaba.join(' '))">🔊</button><div class="song" style="font-size:30px;margin-top:6px">${cur.gaba.map(l=>`<div>${l}</div>`).join('')}</div></div></div>`;
+ const t=$('#song').querySelectorAll('.tw[data-ok="1"]').length;$('#songCnt').textContent=`(0 / ${t})`}
+function clearSongMark(){document.querySelectorAll('.ln.on').forEach(e=>e.classList.remove('on'))}
+function playSong(){speak('');const tok=++songTok;let k=0;
+ const next=()=>{if(tok!==songTok)return;clearSongMark();if(k>=cur.song.length){toast('ఇప్పుడు మీరు పాడండి! 🎤');return}
+  $('#ln'+k).classList.add('on');speak(cur.song[k],()=>{k++;setTimeout(next,250)},true)};next()}
+function stopSong(){songTok++;clearSongMark();try{speechSynthesis.cancel()}catch(e){}}
+
+/* activities */
+const ACT=[['talk','🗣️ వినండి – మాట్లాడండి'],['read','📖 చదవండి'],['box','🔢 గళ్ళలో అక్షరాలు'],['rw','⭕ పదాలు చదవండి']];
+let bqI=0,built=[];
+function act(t){ACT.forEach(a=>$('#at-'+a[0]).classList.toggle('on',a[0]===t));const B=$('#actBox');
+ if(t==='talk'){let h=`<div class="card"><div class="story"><div>${SCENES[ci]}</div><div><p style="font-weight:700;color:#6a1b9a;margin-top:0;font-size:22px">చిత్రం చూసి ప్రశ్నలకు జవాబులు చెప్పండి.</p>${cur.talk.map((q,k)=>`<div class="q"><button class="spk s" onclick="speak(cur.talk[${k}])">🔊</button>${q}</div>`).join('')}</div></div></div>`;
+  if(cur.story)h+=`<div class="card"><b style="font-size:24px;color:#c2185b">📖 చిత్రకథ విని ప్రశ్నలకు సమాధానాలు చెప్పండి</b><div class="story" style="margin-top:8px"><div class="storyTxt">${cur.story[0]}<div class="center"><button class="btn" style="background:#43a047" onclick="speak(cur.story[0])">🔊 కథ వినండి</button></div></div><div>${cur.story[1].map((q,k)=>`<div class="mcq">${k+1}. ${q[0]}<br>${shuf(q[1]).map(o=>`<button onclick="mcqTap(this,${o===q[1][0]})">${o}</button>`).join('')}</div>`).join('')}</div></div></div>`;
+  B.innerHTML=h}
+ if(t==='read'){B.innerHTML=`<div class="card" data-tw="rdCnt"><p style="font-weight:700;color:#6a1b9a;margin-top:0;font-size:24px">కింది వాక్యాలలో “${cur.key}” పదానికి సున్నా ‘◯’ చుట్టండి. <span class="cnt" id="rdCnt"></span></p>${cur.sent.map((s,k)=>`<div class="sent">${tapWords(s,cur.key)} <button class="spk s" onclick="speak(cur.sent[${k}])">🔊</button></div>`).join('')}</div>`;
+  $('#rdCnt').textContent=`(0 / ${B.querySelectorAll('.tw[data-ok="1"]').length})`}
+ if(t==='box'){bqI=0;built=[];renderBox()}
+ if(t==='rw'){const cols=['#c8e6c9','#f8bbd0','#ffccbc','#e1bee7','#d1c4e9','#fff9c4'];
+  B.innerHTML=`<div class="card"><p style="font-weight:700;color:#6a1b9a;margin-top:0;font-size:24px">పదాలను చదవండి. ‘${cur.circ.join(', ')}’ అక్షరాలకు సున్నా ‘◯’ చుట్టండి. <span class="cnt" id="rwCnt"></span></p>
+  <div class="rw">${cur.readW.map((g,k)=>`<div class="col big" style="background:${cols[k%6]}">${g.map(w=>`<div><span onclick="speak('${w}')" style="cursor:pointer;font-size:22px">🔊</span> ${aks(w).map(p=>`<span class="ak" data-ok="${cur.circ.includes(p[0])?1:0}" onclick="akTap(this)">${p}</span>`).join('')}</div>`).join('')}</div>`).join('')}</div></div>`;akCount()}}
+function mcqTap(el,ok){if(ok){if(!el.classList.contains('ok')){el.classList.add('ok');good()}}else{el.classList.add('no');bad()}}
+function akTap(el){if(el.dataset.ok==='1'){if(!el.classList.contains('circ')){el.classList.add('circ');good();speak(el.textContent);akCount()}}else shake(el)}
+function akCount(){const all=$('#actBox').querySelectorAll('.ak[data-ok="1"]').length,d=$('#actBox').querySelectorAll('.ak.circ').length;$('#rwCnt').textContent=`(${d} / ${all})`;if(all&&d===all)toast('అన్నీ కనుగొన్నారు! 🎉')}
+function renderBox(){const q=cur.bq[bqI];
+ $('#actBox').innerHTML=`<div class="card center"><div style="display:flex;justify-content:center;align-items:center;gap:14px"><div style="width:170px">${ART[cur.ka]}</div><span class="big" style="font-size:60px;font-weight:800">${colorWord(cur.key)}</span></div>
+ <div class="boxes">${cur.boxes.map((l,i)=>`<div class="bx"><button onclick="boxTap(${i})">${l}</button><div>${i+1}</div></div>`).join('')}</div>
+ <p style="font-size:28px;font-weight:800;color:#c2185b;margin:8px">${bqI+1}. ${q[0]} <button class="spk s" onclick="speak(cur.bq[bqI][0])">🔊</button></p>
+ <p style="color:#777;margin:0;font-size:20px">గళ్ళను వరుసగా నొక్కండి</p>
+ <div class="big" id="bOut" style="font-size:64px;font-weight:800;min-height:96px;color:#1565c0">${built.map(i=>cur.boxes[i]).join('')}</div>
+ <button class="btn" style="background:#9e9e9e" onclick="built=[];renderBox()">↺ మళ్ళీ</button> ${bqI<cur.bq.length-1?'<button class="btn" onclick="bqI++;built=[];renderBox()">తరువాత ›</button>':''}</div>`}
+function boxTap(i){const q=cur.bq[bqI],seq=q[1].map(x=>x-1);built.push(i);speak(say(cur.boxes[i]));$('#bOut').textContent=built.map(k=>cur.boxes[k]).join('');
+ if(built.length===seq.length){if(built.join()===seq.join()){good();const w=built.map(k=>cur.boxes[k]).join('');setTimeout(()=>speak(w),500);$('#bOut').innerHTML=w+' ✅';
+   setTimeout(()=>{if(bqI<cur.bq.length-1){bqI++;built=[];renderBox()}else toast('అన్ని ప్రశ్నలు పూర్తి! 🎉')},1700)}
+  else{bad();$('#bOut').innerHTML=$('#bOut').textContent+' ❌';setTimeout(()=>{built=[];renderBox()},900)}}}
+
+/* games */
+const GT=[['match','🖼️ జత చేయండి'],['first','🔤 మొదటి అక్షరం'],['build','🧩 పదం కట్టండి'],['find','🎈 అక్షరం వెతకండి']];
+let G={};
+const firstOf=w=>aks(w)[0][0];
+function firstOpts(w){const c=firstOf(w);const lesson=[...new Set(WW.map(o=>firstOf(o.w)))].filter(x=>x!==c);const pool=shuf(lesson).concat(shuf(ALLL.filter(x=>x!==c&&!lesson.includes(x))));return shuf([c,...pool.slice(0,2)])}
+function otherWords(w,n){const mine=shuf(WW.map(o=>o.w).filter(x=>x!==w));const others=shuf(L.flatMap(l=>[l.key,...l.vocab.map(v=>v[0])]).filter(x=>x!==w&&!mine.includes(x)));return mine.concat(others).slice(0,n)}
+function game(t){GT.forEach(g=>$('#gt-'+g[0]).classList.toggle('on',g[0]===t));G={t,i:0,sc:0,list:shuf(WW)};
+ if(t==='match'||t==='first')mcRound();
+ if(t==='build'){G.list=shuf(WW.filter(o=>aks(o.w).length>=2&&aks(o.w).length<=4)).slice(0,5);buildRound()}
+ if(t==='find')findRound(0)}
+function endGame(){const n=G.list.length;$('#gameBox').innerHTML=`<div class="center"><div style="font-size:80px">🏆</div><div class="res">మీ స్కోరు: ${G.sc} / ${n}</div><div style="font-size:44px">${'⭐'.repeat(Math.max(1,Math.round(G.sc/n*5)))}</div><button class="btn" onclick="game('${G.t}')">↺ మళ్ళీ ఆడండి</button></div>`;speak('శభాష్')}
+function mcRound(){if(G.i>=G.list.length)return endGame();const o=G.list[G.i];G.lock=false;G.miss=0;
+ let opts,ask;if(G.t==='match'){opts=shuf([o.w,...otherWords(o.w,2)]);ask='చిత్రానికి సరైన పదం ఏది?'}else{opts=firstOpts(o.w);ask='ఈ పదం ఏ అక్షరంతో మొదలవుతుంది?'}
+ G.ask=ask;
+ $('#gameBox').innerHTML=`<div class="prog"><div style="width:${G.i/G.list.length*100}%"></div></div><div class="center"><p style="font-size:26px;font-weight:800;color:#6a1b9a;margin:4px">${ask} <button class="spk s" onclick="speak(G.ask)">🔊</button></p>
+ <div class="qpic">${ART[o.a]}</div>${G.t==='first'?`<p style="margin:0"><button class="btn" style="background:#fb8c00" onclick="speak(G.list[G.i].w)">🔊 పదం వినండి</button></p>`:''}
+ <div>${opts.map(p=>`<button class="opt big" onclick="mcPick(this)">${p}</button>`).join('')}</div><p class="cnt" style="font-size:22px">స్కోరు: ${G.sc}</p></div>`}
+function mcPick(el){if(G.lock)return;const o=G.list[G.i],p=el.textContent;const ok=G.t==='match'?p===o.w:p===firstOf(o.w);
+ if(ok){G.lock=true;el.classList.add('ok');if(!G.miss)G.sc++;good();speak(o.w);setTimeout(()=>{G.i++;mcRound()},1300)}else{el.classList.add('no');shake(el);G.miss=1}}
+function buildRound(){if(G.i>=G.list.length)return endGame();const o=G.list[G.i];G.fill=[];const s=aks(o.w);
+ const pool=shuf([...new Set(WW.flatMap(x=>aks(x.w)))].filter(x=>!s.includes(x)));G.tiles=shuf([...s,...pool.slice(0,2)]);G.s=s;
+ $('#gameBox').innerHTML=`<div class="prog"><div style="width:${G.i/G.list.length*100}%"></div></div><div class="center"><p style="font-size:26px;font-weight:800;color:#6a1b9a;margin:4px">అక్షరాలను వరుసగా నొక్కి పదం కట్టండి <button class="spk s" onclick="speak(G.list[G.i].w)">🔊</button></p>
+ <div class="qpic">${ART[o.a]}</div><div class="slots">${s.map((_,k)=>`<span id="sl${k}"></span>`).join('')}</div>
+ <div class="tiles">${G.tiles.map((t,k)=>`<button class="big" id="tl${k}" onclick="tilePick(${k})">${t}</button>`).join('')}</div>
+ <button class="btn" style="background:#9e9e9e" onclick="buildRound()">↺ మళ్ళీ</button></div>`}
+function tilePick(k){const o=G.list[G.i];if(G.fill.length>=G.s.length)return;const t=G.tiles[k];$('#tl'+k).disabled=true;$('#sl'+G.fill.length).textContent=t;G.fill.push(t);speak(t);
+ if(G.fill.length===G.s.length){if(G.fill.join('')===o.w){G.sc++;good();setTimeout(()=>speak(o.w),400);setTimeout(()=>{G.i++;buildRound()},1600)}else{bad();toast('మళ్ళీ ప్రయత్నించండి');setTimeout(buildRound,900)}}}
+function findRound(k){const l=cur.letters[k];G.target=l;const others=shuf(ALLL.filter(x=>x!==l&&!cur.letters.includes(x))).slice(0,2).concat(cur.letters.filter(x=>x!==l));let arr=Array(8).fill(l);for(let i=0;i<16;i++)arr.push(others[i%others.length]);arr=shuf(arr);G.left=8;
+ const cols=['#ef5350','#42a5f5','#ab47bc','#ffa726','#26a69a','#ec407a','#7e57c2','#5c6bc0'];
+ $('#gameBox').innerHTML=`<div class="center"><div class="chips" style="justify-content:center">${cur.letters.map((x,j)=>`<button class="big ${j===k?'on':''}" onclick="findRound(${j})">${x}</button>`).join('')}</div>
+ <p style="font-size:26px;font-weight:800;color:#6a1b9a;margin:4px">‘<span class="big" style="font-size:40px;color:${cur.col}">${l}</span>’ ఉన్న బుడగలను మాత్రమే పగలగొట్టండి! <span class="cnt" id="fLeft">మిగిలినవి: 8</span></p>
+ <div class="bubbles">${arr.map((x,i)=>`<button class="big" style="background:${cols[i%8]}" onclick="bubTap(this,'${x}')">${x}</button>`).join('')}</div></div>`;speak(say(l))}
+function bubTap(el,x){if(el.classList.contains('pop'))return;if(x===G.target){el.classList.add('pop');el.textContent='✓';good();G.left--;$('#fLeft').textContent='మిగిలినవి: '+G.left;if(G.left===0){toast('అద్భుతం! అన్నీ పట్టుకున్నారు 🎈');speak('అద్భుతం')}}else shake(el)}
+
+/* writing */
+const PENS=['#1565c0','#d50000','#2e7d32','#6a1b9a','#ef6c00','#212121'];
+let guide='ప',pen=PENS[0],cw=0,ch=0,drawing=false,lx=0,ly=0;
+function guides(){const g=cur.letters.filter(x=>x!=='ం');if(cur.letters.includes('ం'))g.push('గం');return [...g,cur.key,...cur.vocab.slice(0,2).map(v=>v[0]),'🖼️ బొమ్మ']}
+function renderChips(){const gs=guides();if(!gs.includes(guide))guide=gs[0];
+ $('#gChips').innerHTML='<b>దిద్దండి:</b> '+gs.map((g,k)=>`<button class="big ${g===guide?'on':''}" onclick="guide=guides()[${k}];renderChips();drawGuide();clearDraw()">${g}</button>`).join('');
+ $('#pChips').innerHTML='<b>రంగు:</b> '+PENS.map(c=>`<button class="dot ${c===pen?'on':''}" style="background:${c}" onclick="pen='${c}';renderChips()"></button>`).join('')}
+function sizeCanvas(){const wrap=$('#cWrap');cw=wrap.clientWidth;ch=wrap.clientHeight;if(!cw)return;const r=2;
+ ['#cG','#cD'].forEach(s=>{const c=$(s);c.width=cw*r;c.height=ch*r;c.getContext('2d').setTransform(r,0,0,r,0,0)});drawGuide()}
+function drawGuide(){const c=$('#cG');if(!cw)return;const x=c.getContext('2d');x.clearRect(0,0,cw,ch);
+ if(guide==='🖼️ బొమ్మ'){const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g stroke="#888" stroke-width="2.2" stroke-dasharray="2 6" stroke-linecap="round" fill="none">${CP[ci].replace(/<[^>]*class="rg bg"[^>]*\/>/g,'').replace(/fill="#fff"/g,'fill="none"').replace(/fill="#333"/g,'fill="none"')}</g></svg>`;
+  const img=new Image();img.onload=()=>{const h=ch-20,w=h*300/220;x.drawImage(img,(cw-w)/2,10,w,h)};img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);return}
+ x.setLineDash([]);x.strokeStyle='#ffcc80';x.lineWidth=2;[.18,.42,.8].forEach(f=>{x.beginPath();x.moveTo(14,ch*f);x.lineTo(cw-14,ch*f);x.stroke()});
+ x.strokeStyle='#e57373';x.beginPath();x.moveTo(14,ch*.62);x.lineTo(cw-14,ch*.62);x.stroke();
+ const n=aks(guide).length;let fs=Math.min(ch*.6,cw*.8/n/.9);x.font=`700 ${fs}px "Noto Sans Telugu",sans-serif`;x.textAlign='center';x.textBaseline='alphabetic';
+ x.fillStyle='rgba(144,202,249,.18)';x.fillText(guide,cw/2,ch*.62);x.setLineDash([2,8]);x.lineCap='round';x.lineWidth=Math.max(3,fs/38);x.strokeStyle='#90a4ae';x.strokeText(guide,cw/2,ch*.62)}
+function clearDraw(){const c=$('#cD');c.getContext('2d').clearRect(0,0,c.width,c.height)}
+(function(){const c=$('#cD');const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*cw/r.width,(e.clientY-r.top)*ch/r.height]};
+ c.addEventListener('pointerdown',e=>{drawing=true;[lx,ly]=pos(e);try{c.setPointerCapture(e.pointerId)}catch(_){}const x=c.getContext('2d');x.fillStyle=pen;x.beginPath();x.arc(lx,ly,6,0,7);x.fill()});
+ c.addEventListener('pointermove',e=>{if(!drawing)return;const[nx,ny]=pos(e);const x=c.getContext('2d');x.strokeStyle=pen;x.lineWidth=12;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(lx,ly);x.lineTo(nx,ny);x.stroke();lx=nx;ly=ny});
+ ['pointerup','pointercancel','pointerleave'].forEach(ev=>c.addEventListener(ev,()=>drawing=false))})();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur)drawGuide()});
+
+/* colouring */
+const COLORS=['#e53935','#fb8c00','#fdd835','#43a047','#1e88e5','#8e24aa','#6d4c41','#f48fb1','#80deea','#a5d6a7','#212121','#ffffff'];
+let paint=COLORS[0];
+$('#palette').innerHTML=COLORS.map((c,k)=>`<button class="dot ${k?'':'on'}" style="background:${c}" onclick="paint='${c}';document.querySelectorAll('#palette .dot').forEach(d=>d.classList.remove('on'));this.classList.add('on')"></button>`).join('');
+function resetColor(){$('#colorHolder').innerHTML=`<svg id="colorSvg" viewBox="0 0 300 220"><g stroke="#333" stroke-width="2" stroke-linejoin="round">${CP[ci]}</g></svg>`;
+ $('#colorSvg').querySelectorAll('.rg').forEach(r=>r.addEventListener('click',()=>{r.setAttribute('fill',paint);tone(520,.08)}))}
+
+/* quiz */
+let Q={};
+function makeQuiz(){const qs=[];const ws=shuf(WW);
+ ws.slice(0,3).forEach(o=>qs.push({img:o.a,q:'ఈ చిత్రానికి సరైన పదం ఏది?',a:o.w,o:[o.w,...otherWords(o.w,2)]}));
+ ws.slice(3,6).concat(ws.slice(0,3)).slice(0,3).forEach(o=>qs.push({img:o.a,q:'ఈ చిత్రం పేరు ఏ అక్షరంతో మొదలవుతుంది?',a:firstOf(o.w),o:firstOpts(o.w)}));
+ const ka=aks(cur.key),pos=Math.floor(Math.random()*ka.length);
+ qs.push({q:`“${cur.key}” పదంలో ${pos+1}వ అక్షరం ఏది?`,a:ka[pos],o:[...new Set([ka[pos],...ka,...shuf(ALLL)])].slice(0,3)});
+ const tl=cur.letters.find(l=>l!=='ం'&&WW.some(o=>o.w.startsWith(l)&&o.w!==cur.key))||cur.letters[0];const right=shuf(WW.filter(o=>o.w.startsWith(tl)))[0];
+ if(right)qs.push({q:`‘${tl}’ అక్షరంతో మొదలయ్యే పదం ఏది?`,a:right.w,o:[right.w,...shuf(L.flatMap(l=>[l.key,...l.vocab.map(v=>v[0])]).filter(w=>!w.startsWith(tl))).slice(0,2)]});
+ if(cur.story)cur.story[1].slice(0,2).forEach(s=>qs.push({emo:'📖',q:s[0],a:s[1][0],o:s[1].slice()}));
+ qs.push({emo:'💡',q:cur.value[0],a:cur.value[1][0],o:cur.value[1].slice()});
+ return qs.map(q=>({...q,o:shuf(q.o)}))}
+function startQuiz(){Q={i:0,sc:0,list:makeQuiz()};quizQ()}
+function quizQ(){if(Q.i>=Q.list.length)return quizEnd();const q=Q.list[Q.i];Q.lock=false;Q.first=true;
+ $('#quizBox').innerHTML=`<div class="prog"><div style="width:${Q.i/Q.list.length*100}%"></div></div><div class="center"><p style="color:#777;margin:0;font-size:20px">ప్రశ్న ${Q.i+1} / ${Q.list.length}</p>
+ <p style="font-size:28px;font-weight:800;color:#6a1b9a;margin:6px">${q.q} <button class="spk s" onclick="speak(Q.list[Q.i].q)">🔊</button></p>
+ ${q.img?`<div class="qpic">${ART[q.img]}</div>`:q.emo?`<div style="font-size:100px">${q.emo}</div>`:''}
+ <div>${q.o.map((p,k)=>`<button class="opt ${p.length<4?'big':''}" onclick="qPick(this,${k})">${p}</button>`).join('')}</div></div>`}
+function qPick(el,k){if(Q.lock)return;const q=Q.list[Q.i];if(q.o[k]===q.a){Q.lock=true;el.classList.add('ok');if(Q.first)Q.sc++;good();setTimeout(()=>{Q.i++;quizQ()},1200)}else{Q.first=false;el.classList.add('no');shake(el)}}
+function quizEnd(){const n=Q.list.length,st=Math.max(1,Math.round(Q.sc/n*5));
+ const msg=Q.sc>=n-1?'అద్భుతం! 🌟':Q.sc>=n/2?'బాగుంది! 👍':'మళ్ళీ సాధన చేద్దాం 💪';
+ const SA=['గేయాన్ని అభినయంతో పాడగలను.','చిత్రం చూసి దాని గురించి మాట్లాడగలను.',`${cur.letters.join(', ')} అక్షరాలను గుర్తించగలను.`,`${cur.letters.join(', ')} అక్షరాలతో పదాలు చదవగలను.`,`${cur.letters.join(', ')} అక్షరాలు రాయగలను.`,`“${cur.key}” బొమ్మ గీసి రంగులు వేయగలను.`];Q.SA=SA;
+ $('#quizBox').innerHTML=`<div class="ex"><div class="center"><div style="font-size:80px">🏆</div><div class="res">మీ స్కోరు: ${Q.sc} / ${n}</div><div style="font-size:44px">${'⭐'.repeat(st)}${'☆'.repeat(5-st)}</div><p style="font-size:28px;font-weight:800">${msg}</p><button class="btn" onclick="startQuiz()">↺ మళ్ళీ రాయండి</button> <button class="btn" style="background:#ff9800" onclick="nextLesson(1)">తరువాతి పాఠం ⏭</button></div>
+ <div><h3 style="color:#c2185b;margin:0 0 6px;font-size:26px">🪞 స్వీయ మూల్యాంకనం</h3><p style="margin:0 0 6px;color:#555;font-size:19px">😀 బాగా చేయగలను &nbsp; 🙂 కొంచెం &nbsp; 😐 ఇంకా నేర్చుకోవాలి</p>
+ ${SA.map((s,i)=>`<div class="sa"><span class="t">${i+1}. ${s}</span>${['😀','🙂','😐'].map((f,k)=>`<button id="sa${i}_${k}" onclick="saPick(${i},${k})">${f}</button>`).join('')}</div>`).join('')}
+ <div class="center" id="saRes" style="margin-top:10px;font-weight:800;font-size:22px"></div></div></div>`;speak(msg.replace(/[^ఀ-౿ ]/g,''));Q.sa={}}
+function saPick(i,k){for(let j=0;j<3;j++)$('#sa'+i+'_'+j).classList.toggle('on',j===k);Q.sa[i]=k;tone(600,.1);
+ const v=Object.values(Q.sa);if(v.length===Q.SA.length){const need=v.filter(x=>x===2).length;
+  $('#saRes').innerHTML=`😀 ${v.filter(x=>x===0).length} &nbsp; 🙂 ${v.filter(x=>x===1).length} &nbsp; 😐 ${need}<br>${need?'😐 ఉన్న అంశాలను మళ్ళీ సాధన చేయండి.':'శభాష్! పాఠం బాగా నేర్చుకున్నారు 🎉'}`;if(!need)burst()}}
+
+/* ============ EXTRAS ============ */
+function openPadyam(){ci=ci||0;$('#xT').textContent='పద్య రత్నాలు';
+ $('#xMain').innerHTML=`<div class="ex">${PADYAM.map((p,k)=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:26px;color:#e65100">పద్యం ${k+1}</b><button class="spk s" onclick="speak(PADYAM[${k}].join(' '))">🔊</button></div><div class="song" style="font-size:27px;line-height:1.8">${p.map(l=>`<div>${l}</div>`).join('')}</div><div style="text-align:right;color:#777;font-size:20px">– వేమన</div></div>`).join('')}</div>`;
+ show('extra')}
+const TN=['౧','౨','౩','౪','౫','౬','౭','౮','౯','౧౦'],TW=['ఒకటి','రెండు','మూడు','నాలుగు','ఐదు','ఆరు','ఏడు','ఎనిమిది','తొమ్మిది','పది'],OBJ=['🍎','🌸','⭐','🐟','🎈','🍌','🦋','🍊','🐥','🌼'];
+function openNumbers(){$('#xT').textContent='తెలుగు అంకెలు';
+ $('#xMain').innerHTML=`<div class="numGrid">${TN.map((n,k)=>`<button onclick="speak(TW[${k}]);tone(500+${k}*40,.12)"><div class="tn">${n}</div><div class="en">${k+1}</div><div class="wd">${TW[k]}</div><div style="font-size:${k>5?18:22}px;line-height:1.1;min-height:46px">${OBJ[k].repeat(k+1)}</div></button>`).join('')}</div>`;
+ show('extra')}
+
+buildHome();
+</script>
+</body>
+</html>
