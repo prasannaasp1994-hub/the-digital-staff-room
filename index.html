@@ -6,6 +6,9 @@
 <meta name="description" content="THE DIGITAL STAFF ROOM - One Platform for Every Teacher, Student and School.">
 <title>THE DIGITAL STAFF ROOM | Education Platform</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
 <style>
 :root {
   --navy:#092c50;
@@ -16,24 +19,16 @@
   --white:#ffffff;
   --text:#182b42;
 }
-
-* {
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  scroll-behavior:smooth;
-}
-
-body {
-  font-family:Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
   background:var(--light);
   color:var(--text);
   line-height:1.6;
 }
-
-a { text-decoration:none; }
-
-header {
+a{text-decoration:none;color:inherit}
+header{
   background:var(--navy);
   color:white;
   padding:12px 5%;
@@ -43,557 +38,234 @@ header {
   gap:15px;
   flex-wrap:wrap;
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
-
-.brand img {
-  width:65px;
-  height:65px;
-  object-fit:contain;
-  background:white;
-  border-radius:50%;
-}
-
-.brand h2 {
-  font-size:21px;
-  line-height:1.3;
-}
-
-.brand p {
-  color:var(--gold);
-  font-size:12px;
-}
-
-.login-btn {
-  background:var(--gold);
-  color:var(--navy);
-  padding:10px 20px;
-  border-radius:7px;
-  font-weight:bold;
-}
-
-nav {
-  background:#06466f;
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  padding:8px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-nav a {
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:55px;height:55px;object-fit:contain;background:white;border-radius:50%}
+.brand h2{font-size:20px}
+.brand p{font-size:12px;color:#dbeafe}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{font-size:14px;color:white}
+nav a:hover{color:var(--gold)}
+.hero{
+  background:linear-gradient(120deg,#092c50,#075985);
   color:white;
-  padding:10px 13px;
-  font-size:14px;
-}
-
-nav a:hover {
-  background:#087b75;
-  border-radius:5px;
-}
-
-.hero {
-  background:linear-gradient(120deg,#092c50,#087b75);
-  color:white;
+  padding:65px 7%;
   text-align:center;
-  padding:75px 20px;
 }
-
-.hero img {
-  width:145px;
-  height:145px;
-  object-fit:contain;
-  border-radius:50%;
-  background:white;
-  padding:5px;
-  margin-bottom:18px;
-}
-
-.hero h1 {
-  font-size:clamp(28px,5vw,44px);
-  margin-bottom:12px;
-}
-
-.hero p {
-  max-width:700px;
-  margin:auto;
-  font-size:17px;
-}
-
-.hero-buttons {
-  margin-top:25px;
-  display:flex;
-  justify-content:center;
-  gap:12px;
-  flex-wrap:wrap;
-}
-
-.btn {
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.2}
+.hero p{font-size:18px;margin:18px auto;max-width:700px}
+.btn{
   display:inline-block;
-  padding:12px 23px;
-  border-radius:7px;
-  font-weight:bold;
-}
-
-.btn-gold {
+  border:0;
+  padding:12px 22px;
+  border-radius:8px;
   background:var(--gold);
-  color:var(--navy);
-}
-
-.btn-white {
-  background:white;
-  color:var(--navy);
-}
-
-.section {
-  padding:55px 6%;
-  text-align:center;
-}
-
-.section h2 {
-  color:var(--navy);
-  font-size:29px;
-  margin-bottom:10px;
-}
-
-.subtitle {
-  color:#65758a;
-  margin-bottom:30px;
-}
-
-.cards {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-  text-align:center;
-}
-
-.card {
-  background:white;
-  border-radius:13px;
-  padding:27px 20px;
-  box-shadow:0 4px 15px #092c5010;
-  border-bottom:4px solid var(--green);
-  transition:.2s;
-}
-
-.card:hover {
-  transform:translateY(-5px);
-}
-
-.card .emoji {
-  font-size:43px;
-}
-
-.card h3 {
-  color:var(--navy);
-  margin:10px 0;
-}
-
-.card p {
-  font-size:14px;
-  color:#65758a;
-}
-
-.card a {
-  display:inline-block;
-  margin-top:15px;
-  color:var(--green);
+  color:#14283d;
   font-weight:bold;
-  font-size:14px;
-}
-
-.blue-section {
-  background:#e8f1f8;
-}
-
-.green-section {
-  background:#eaf5ee;
-}
-
-.stats {
-  background:var(--navy);
-  color:white;
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
-  gap:20px;
-  padding:35px 5%;
-  text-align:center;
-}
-
-.stats h2 {
-  color:var(--gold);
-  font-size:28px;
-}
-
-.cta {
-  background:linear-gradient(120deg,#087b49,#075985);
-  color:white;
-  padding:45px 20px;
-  text-align:center;
-}
-
-.cta h2 {
-  margin-bottom:10px;
-}
-
-footer {
-  background:#061d35;
-  color:white;
-  text-align:center;
-  padding:35px 15px;
-}
-
-footer img {
-  width:85px;
-  height:85px;
-  object-fit:contain;
-  background:white;
-  border-radius:50%;
-  margin-bottom:12px;
-}
-
-footer p {
-  font-size:14px;
+  cursor:pointer;
   margin:5px;
 }
-
-footer strong {
-  color:var(--gold);
+.btn-blue{background:#075985;color:white}
+.btn-green{background:#087b49;color:white}
+.section{padding:45px 6%;text-align:center}
+.section h2{font-size:28px;color:var(--navy)}
+.subtitle{color:#64748b;margin:8px auto 25px}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+  text-align:left;
 }
-
-.footer-links {
-  margin:15px 0;
+.card{
+  background:white;
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 4px 16px #092c5012;
+  border:1px solid #e5edf5;
 }
-
-.footer-links a {
-  color:#dce9f5;
-  margin:6px;
-  display:inline-block;
-  font-size:13px;
+.card .emoji{font-size:35px}
+.card h3{color:var(--navy);margin:8px 0}
+.card p{color:#64748b;font-size:14px}
+.card a{color:#075985;font-weight:bold}
+.tools{background:#eaf3fb}
+.login-section{background:#fff}
+.auth-box{
+  max-width:440px;
+  margin:20px auto;
+  padding:25px;
+  background:#f8fafc;
+  border-radius:14px;
+  text-align:left;
+  border:1px solid #e2e8f0;
 }
-
-@media(max-width:600px) {
-  header {
-    justify-content:center;
-    text-align:center;
-  }
-
-  .brand {
-    justify-content:center;
-  }
-
-  .brand h2 {
-    font-size:17px;
-  }
-
-  .brand img {
-    width:55px;
-    height:55px;
-  }
-
-  nav {
-    position:relative;
-  }
-
-  nav a {
-    padding:8px;
-    font-size:12px;
-  }
-
-  .hero {
-    padding:48px 15px;
-  }
-
-  .section {
-    padding:40px 5%;
-  }
+.auth-box h3{text-align:center;color:var(--navy);margin-bottom:15px}
+.auth-box label{display:block;margin:10px 0 5px;font-weight:bold}
+.auth-box input{
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:16px;
+}
+.auth-box button{width:100%;margin:10px 0}
+.message{text-align:center;font-size:14px;margin:10px 0;color:#087b49}
+#userPanel{display:none}
+#adminPanel{display:none}
+footer{
+  background:var(--navy);
+  color:white;
+  padding:35px 6%;
+  text-align:center;
+}
+footer img{
+  width:65px;height:65px;object-fit:contain;
+  background:white;border-radius:50%;margin-bottom:10px
+}
+.footer-links{
+  display:flex;justify-content:center;gap:18px;
+  flex-wrap:wrap;margin:18px 0
+}
+footer p{font-size:14px;margin:5px}
+.notice{font-size:13px;color:#64748b;text-align:center;margin-top:12px}
+@media(max-width:650px){
+  header{justify-content:center;text-align:center}
+  nav{justify-content:center}
+  nav a{font-size:12px}
+  .hero{padding:45px 5%}
+  .section{padding:35px 5%}
 }
 </style>
 </head>
 
 <body>
 
-<!-- HEADER -->
 <header>
   <div class="brand">
     <img src="logo.png" alt="Digital Staff Room Logo">
     <div>
       <h2>THE DIGITAL STAFF ROOM</h2>
-      <p>Knowledge Today, A Brighter Tomorrow</p>
+      <p>One Platform. Every Teacher. Every School.</p>
     </div>
   </div>
-
-  <a class="login-btn" href="#login">LOGIN / REGISTER</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#teachers">Teachers</a>
+    <a href="#students">Students</a>
+    <a href="#schools">Schools</a>
+    <a href="#inclusive">Inclusive Education</a>
+    <a href="#login">Login</a>
+  </nav>
 </header>
 
-<!-- NAVIGATION -->
-<nav>
-  <a href="#home">Home</a>
-  <a href="#teachers">Teachers</a>
-  <a href="#students">Students</a>
-  <a href="#schools">Schools</a>
-  <a href="#inclusive">Inclusive Education</a>
-  <a href="#parents">Parents</a>
-  <a href="#tools">Digital Tools</a>
-  <a href="#about">About</a>
-</nav>
-
-<!-- HERO -->
+<main>
 <section class="hero" id="home">
-  <img src="logo.png" alt="Official Logo">
-
-  <h1>THE DIGITAL STAFF ROOM</h1>
-
-  <p>
-    One Platform. Every Teacher. Every School.
-    <br>
-    Education • Teachers • Technology • School Updates
-  </p>
-
-  <div class="hero-buttons">
-    <a class="btn btn-gold" href="#teachers">Explore Services</a>
-    <a class="btn btn-white" href="#students">Start Learning</a>
-  </div>
+  <h1>Welcome to THE DIGITAL STAFF ROOM</h1>
+  <p>A digital education platform for teachers, students, schools, special educators and parents.</p>
+  <a class="btn" href="#teachers">Explore Resources</a>
+  <a class="btn btn-blue" href="#login">Join Our Platform</a>
 </section>
 
-<!-- STATS -->
-<section class="stats">
-  <div>
-    <h2>01</h2>
-    <p>Learn</p>
-  </div>
-  <div>
-    <h2>02</h2>
-    <p>Share</p>
-  </div>
-  <div>
-    <h2>03</h2>
-    <p>Update</p>
-  </div>
-  <div>
-    <h2>04</h2>
-    <p>Grow</p>
-  </div>
-  <div>
-    <h2>05</h2>
-    <p>Empower</p>
-  </div>
-</section>
-
-<!-- TEACHER ZONE -->
 <section class="section" id="teachers">
-  <h2>👨‍🏫 Teacher Zone</h2>
-  <p class="subtitle">Everything teachers need in one place</p>
-
+  <h2>👩‍🏫 Teacher Zone</h2>
+  <p class="subtitle">Digital resources to make teaching easier and more effective.</p>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">📚</div>
-      <h3>Lesson Plans</h3>
-      <p>Subject-wise lesson plans, teaching diaries and classroom activities.</p>
-      <a href="#login">Explore Resources →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📝</div>
-      <h3>Worksheets</h3>
-      <p>Create worksheets, question papers and practice materials.</p>
-      <a href="#login">Explore Resources →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📊</div>
-      <h3>Marks & Grades</h3>
-      <p>Student marks, grade calculation and result analysis.</p>
-      <a href="#login">Open Tools →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🗓️</div>
-      <h3>Timetable Maker</h3>
-      <p>Prepare teacher-wise and class-wise timetables.</p>
-      <a href="#login">Create Timetable →</a>
-    </div>
+    <div class="card"><div class="emoji">📚</div><h3>Lesson Plans</h3><p>Teaching plans and classroom resources.</p></div>
+    <div class="card"><div class="emoji">📝</div><h3>Worksheets</h3><p>Printable worksheets and activities.</p></div>
+    <div class="card"><div class="emoji">📅</div><h3>Timetable Maker</h3><p>Create class and teacher timetables.</p></div>
+    <div class="card"><div class="emoji">📊</div><h3>Marks & Grades</h3><p>Student marks and grade analysis tools.</p></div>
+    <div class="card"><div class="emoji">📖</div><h3>Teaching Diary</h3><p>Organise daily teaching activities.</p></div>
+    <div class="card"><div class="emoji">🎓</div><h3>Teacher Training</h3><p>Professional learning resources.</p></div>
   </div>
 </section>
 
-<!-- STUDENT ZONE -->
-<section class="section blue-section" id="students">
-  <h2>🎓 Student Learning Zone</h2>
-  <p class="subtitle">Learn better, practise more and grow every day</p>
-
+<section class="section tools" id="students">
+  <h2>🎒 Student Learning Zone</h2>
+  <p class="subtitle">Learn, practise and improve your knowledge.</p>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">📖</div>
-      <h3>Study Materials</h3>
-      <p>Learning materials for Classes 1 to 10.</p>
-      <a href="#login">Start Learning →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🧠</div>
-      <h3>Online Tests</h3>
-      <p>Subject-wise quizzes and practice tests.</p>
-      <a href="#login">Take a Test →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🎨</div>
-      <h3>Activity Learning</h3>
-      <p>Fun educational activities for children.</p>
-      <a href="#login">Explore Activities →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🌐</div>
-      <h3>Digital Classroom</h3>
-      <p>Interactive digital learning resources.</p>
-      <a href="#login">Enter Classroom →</a>
-    </div>
+    <div class="card"><div class="emoji">📗</div><h3>Class 1–10 Learning</h3><p>Learning materials for school students.</p></div>
+    <div class="card"><div class="emoji">🧮</div><h3>Mathematics</h3><p>Practice problems and activities.</p></div>
+    <div class="card"><div class="emoji">🔬</div><h3>Science</h3><p>Science lessons and experiments.</p></div>
+    <div class="card"><div class="emoji">🌐</div><h3>Languages</h3><p>Telugu, English and other language learning.</p></div>
+    <div class="card"><div class="emoji">✍️</div><h3>Online Tests</h3><p>Practice quizzes and self-assessment.</p></div>
+    <div class="card"><div class="emoji">🏆</div><h3>Exam Preparation</h3><p>Study resources and practice tests.</p></div>
   </div>
 </section>
 
-<!-- SCHOOL ZONE -->
 <section class="section" id="schools">
   <h2>🏫 School Management Zone</h2>
-  <p class="subtitle">Digital solutions for schools and headmasters</p>
-
+  <p class="subtitle">Digital support for Headmasters and school administration.</p>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">📋</div>
-      <h3>School Records</h3>
-      <p>Digital school registers and student records.</p>
-      <a href="#login">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">👥</div>
-      <h3>Staff Management</h3>
-      <p>Staff information and school administration tools.</p>
-      <a href="#login">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📈</div>
-      <h3>Result Analysis</h3>
-      <p>Academic performance and examination reports.</p>
-      <a href="#login">Explore →</a>
-    </div>
+    <div class="card"><div class="emoji">👨‍💼</div><h3>Staff Management</h3><p>Organise school staff information.</p></div>
+    <div class="card"><div class="emoji">📋</div><h3>Student Records</h3><p>Manage student information and reports.</p></div>
+    <div class="card"><div class="emoji">📈</div><h3>Results Analysis</h3><p>Class-wise and subject-wise analysis.</p></div>
+    <div class="card"><div class="emoji">📆</div><h3>School Calendar</h3><p>Plan school events and activities.</p></div>
   </div>
 </section>
 
-<!-- INCLUSIVE EDUCATION -->
-<section class="section green-section" id="inclusive">
-  <h2>💚 Inclusive Education Zone</h2>
-  <p class="subtitle">Every child deserves an opportunity to learn</p>
-
+<section class="section tools" id="inclusive">
+  <h2>♿ Inclusive Education Zone</h2>
+  <p class="subtitle">Learning resources and support for Children With Special Needs.</p>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">🤝</div>
-      <h3>CWSN Resources</h3>
-      <p>Inclusive education materials and accessible learning resources.</p>
-      <a href="#login">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🧩</div>
-      <h3>IEP Support</h3>
-      <p>Individualised education planning resources.</p>
-      <a href="#login">Explore →</a>
-    </div>
-
-    <div class="card">
-      <div class="emoji">🌈</div>
-      <h3>Special Learning</h3>
-      <p>Learning activities for diverse educational needs.</p>
-      <a href="#login">Explore →</a>
-    </div>
+    <div class="card"><div class="emoji">💙</div><h3>CWSN Resources</h3><p>Inclusive learning resources and guidance.</p></div>
+    <div class="card"><div class="emoji">🧩</div><h3>IEP Resources</h3><p>Individualised education planning support.</p></div>
+    <div class="card"><div class="emoji">📝</div><h3>Assessment Tools</h3><p>Screening and educational assessment resources.</p></div>
+    <div class="card"><div class="emoji">🔊</div><h3>Accessible Learning</h3><p>Audio, visual and accessible learning materials.</p></div>
   </div>
 </section>
 
-<!-- PARENTS -->
-<section class="section" id="parents">
-  <h2>👨‍👩‍👧 Parent Zone</h2>
-  <p class="subtitle">Stay connected with your child's learning journey</p>
-
-  <div class="cards">
-    <div class="card">
-      <div class="emoji">📊</div>
-      <h3>Progress Updates</h3>
-      <p>Follow your child's learning progress.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📅</div>
-      <h3>Learning Activities</h3>
-      <p>Support learning at home with useful activities.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📢</div>
-      <h3>School Information</h3>
-      <p>Access school information and learning resources.</p>
-    </div>
-  </div>
-</section>
-
-<!-- DIGITAL TOOLS -->
-<section class="section blue-section" id="tools">
+<section class="section" id="tools">
   <h2>🛠️ Digital Education Tools</h2>
-  <p class="subtitle">Useful tools for everyday educational work</p>
-
+  <p class="subtitle">Useful tools for everyday educational work.</p>
   <div class="cards">
-    <div class="card">
-      <div class="emoji">🧮</div>
-      <h3>Calculators</h3>
-      <p>Useful educational calculation tools.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📄</div>
-      <h3>PDF Creator</h3>
-      <p>Educational documents and printable resources.</p>
-    </div>
-
-    <div class="card">
-      <div class="emoji">📰</div>
-      <h3>Education Updates</h3>
-      <p>School news, educational information and updates.</p>
-    </div>
+    <div class="card"><div class="emoji">🧮</div><h3>Calculators</h3><p>Useful educational calculation tools.</p></div>
+    <div class="card"><div class="emoji">📄</div><h3>PDF Resources</h3><p>Educational documents and printable resources.</p></div>
+    <div class="card"><div class="emoji">📰</div><h3>Education Updates</h3><p>School news, educational information and updates.</p></div>
   </div>
 </section>
 
-<!-- LOGIN PLACEHOLDER -->
-<section class="cta" id="login">
-  <h2>Join THE DIGITAL STAFF ROOM</h2>
-  <p>Registration, secure user accounts and membership access are coming in a future development stage.</p>
-  <br>
-  <a href="#home" class="btn btn-gold">Explore Homepage</a>
+<section class="section login-section" id="login">
+  <h2>🔐 Member Login & Registration</h2>
+  <p class="subtitle">Create an account or sign in to access your member area.</p>
+
+  <div class="auth-box" id="authBox">
+    <h3>THE DIGITAL STAFF ROOM</h3>
+    <label for="email">Email Address</label>
+    <input type="email" id="email" placeholder="Enter your email" autocomplete="email">
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter password" autocomplete="current-password">
+
+    <button class="btn btn-blue" onclick="signIn()">Login</button>
+    <button class="btn btn-green" onclick="signUp()">Create Account</button>
+    <button class="btn" onclick="resetPassword()">Forgot Password?</button>
+    <p class="message" id="authMessage" aria-live="polite"></p>
+  </div>
+
+  <div class="auth-box" id="userPanel">
+    <h3>My Account</h3>
+    <p id="userEmail"></p>
+    <p class="message">You are successfully signed in.</p>
+    <button class="btn btn-blue" onclick="loadMyPosts()">Refresh My Resources</button>
+    <div id="postsArea"></div>
+    <div id="adminPanel">
+      <p><strong>Administrator access detected.</strong></p>
+    </div>
+    <button class="btn" onclick="signOut()">Logout</button>
+  </div>
+
+  <p class="notice">Account registration is available. Paid membership and payment verification will be added after the secure backend is configured.</p>
 </section>
 
-<!-- ABOUT -->
 <section class="section" id="about">
   <h2>About Our Platform</h2>
-  <p class="subtitle">
-    A digital education platform designed to bring teachers,
-    students, schools and parents together.
-  </p>
-  <h3>Learn • Share • Update • Grow • Empower</h3>
+  <p class="subtitle">Learn • Share • Update • Grow • Empower</p>
+  <p>A digital education platform designed to bring teachers, students, schools and parents together.</p>
 </section>
+</main>
 
-<!-- FOOTER -->
 <footer>
   <img src="logo.png" alt="Digital Staff Room Logo">
-
   <h2>THE DIGITAL STAFF ROOM</h2>
   <p>One Platform. Every Teacher. Every School.</p>
-
   <div class="footer-links">
     <a href="#home">Home</a>
     <a href="#teachers">Teachers</a>
@@ -601,11 +273,124 @@ footer strong {
     <a href="#schools">Schools</a>
     <a href="#about">About</a>
   </div>
-
   <p>Founded by <strong>A SIVA PRASANNA KUMAR</strong></p>
   <p>Knowledge Today, A Brighter Tomorrow</p>
   <p>© 2026 THE DIGITAL STAFF ROOM. All Rights Reserved.</p>
 </footer>
+
+<script>
+const db = window.supabaseClient;
+
+const message = (text) => {
+  document.getElementById("authMessage").textContent = text;
+};
+
+function getCredentials() {
+  return {
+    email: document.getElementById("email").value.trim(),
+    password: document.getElementById("password").value
+  };
+}
+
+async function signUp() {
+  const {email,password} = getCredentials();
+  if (!email || password.length < 8) {
+    message("Enter a valid email and password with at least 8 characters.");
+    return;
+  }
+  message("Creating account...");
+  const {error} = await db.auth.signUp({email,password});
+  if (error) return message(error.message);
+  message("Registration submitted. Check your email if confirmation is required.");
+}
+
+async function signIn() {
+  const {email,password} = getCredentials();
+  if (!email || !password) return message("Enter your email and password.");
+  message("Signing in...");
+  const {error} = await db.auth.signInWithPassword({email,password});
+  if (error) return message(error.message);
+  message("Login successful.");
+  await updateAccount();
+}
+
+async function resetPassword() {
+  const email = document.getElementById("email").value.trim();
+  if (!email) return message("Enter your email address first.");
+  const {error} = await db.auth.resetPasswordForEmail(email);
+  message(error ? error.message : "Password reset email requested. Check your inbox.");
+}
+
+async function signOut() {
+  const {error} = await db.auth.signOut();
+  if (error) return message(error.message);
+  updateAccount();
+  message("You have signed out.");
+}
+
+async function updateAccount() {
+  const {data:{session}} = await db.auth.getSession();
+  const loggedIn = !!session;
+  document.getElementById("authBox").style.display = loggedIn ? "none" : "block";
+  document.getElementById("userPanel").style.display = loggedIn ? "block" : "none";
+
+  if (loggedIn) {
+    document.getElementById("userEmail").textContent = "Signed in as: " + session.user.email;
+    await checkAdmin(session.user.id);
+  } else {
+    document.getElementById("adminPanel").style.display = "none";
+  }
+}
+
+async function checkAdmin(userId) {
+  const {data,error} = await db
+    .from("admin_users")
+    .select("user_id")
+    .eq("user_id",userId)
+    .maybeSingle();
+
+  document.getElementById("adminPanel").style.display =
+    (!error && data) ? "block" : "none";
+}
+
+async function loadMyPosts() {
+  const area = document.getElementById("postsArea");
+  area.textContent = "Loading published resources...";
+  const {data,error} = await db
+    .from("posts")
+    .select("title,excerpt,category,slug")
+    .eq("status","published")
+    .order("published_at",{ascending:false})
+    .limit(20);
+
+  if (error) {
+    area.textContent = "Unable to load resources: " + error.message;
+    return;
+  }
+  area.innerHTML = "";
+  if (!data || data.length === 0) {
+    area.textContent = "No published resources are available yet.";
+    return;
+  }
+
+  data.forEach(post => {
+    const item = document.createElement("div");
+    item.className = "card";
+    const title = document.createElement("h3");
+    title.textContent = post.title;
+    const excerpt = document.createElement("p");
+    excerpt.textContent = post.excerpt || post.category;
+    item.append(title,excerpt);
+    area.appendChild(item);
+  });
+}
+
+db.auth.onAuthStateChange(() => {
+  setTimeout(updateAccount,0);
+});
+
+updateAccount();
+</script>
 
 </body>
 </html>
