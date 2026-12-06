@@ -1,1 +1,132 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Learning Materials | THE DIGITAL STAFF ROOM</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><style>body{margin:0;font-family:Arial;background:#f3f7fb;color:#182b42}header{background:#092c50;color:white;padding:18px 5%}header a{color:white}.wrap{max-width:900px;margin:24px auto;padding:0 14px}.card{background:white;padding:18px;border-radius:12px;border:1px solid #e2e8f0;margin:12px 0}h2{color:#092c50}.muted{color:#64748b}.btn{display:inline-block;background:#087b49;color:white;padding:10px 14px;border-radius:7px;text-decoration:none;border:0}</style></head><body><header><b>THE DIGITAL STAFF ROOM</b> · <a href="index.html">Home</a></header><main class="wrap"><h2>Published Learning Materials</h2><p class="muted">Resources shared by your school learning platform.</p><div id="list">Checking login...</div></main><script>const db=window.supabaseClient;async function load(){const box=document.getElementById('list');if(!db){box.textContent='Supabase connection is unavailable.';return}const {data:{session}}=await db.auth.getSession();if(!session){box.textContent='Please sign in first on the main website to view learning materials.';return}const {data,error}=await db.from('materials').select('id,title,class_name,subject,description,storage_path,file_name').eq('status','published').order('published_at',{ascending:false});if(error){box.textContent='Unable to load materials: '+error.message;return}if(!data?.length){box.textContent='No published materials yet.';return}for(const m of data){const el=document.createElement('article');el.className='card';const h=document.createElement('h3');h.textContent=m.title;const p=document.createElement('p');p.textContent=m.class_name+' · '+m.subject+' — '+(m.description||'');const a=document.createElement('button');a.className='btn';a.textContent='Open / Download';a.onclick=async()=>{const {data:d,error:e}=await db.storage.from('learning-materials').createSignedUrl(m.storage_path,300);if(e)alert(e.message);else window.open(d.signedUrl,'_blank','noopener')};el.append(h,p,a);box.append(el)}}load();</script></body></html>
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>విద్యా వనరులు | THE DIGITAL STAFF ROOM</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<style>
+:root{--navy:#092c50;--blue:#0b5f87;--green:#087b49;--bg:#f2f7fc;--ink:#172b43;--muted:#64748b;--line:#dce6f0}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Noto Sans Telugu",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:22px 5%}header .brand{font-size:clamp(20px,4vw,28px);font-weight:800}header p{margin:4px 0 0;color:#d9e8f7}header a{color:#fff}
+.wrap{max-width:1050px;margin:24px auto;padding:0 16px}
+.intro,.filters,.resource,.empty{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 6px 24px #0b31500b}
+.intro{padding:22px;margin-bottom:18px}.intro h1{margin:0;color:var(--navy);font-size:clamp(24px,5vw,34px)}.intro p{margin:6px 0 0;color:var(--muted)}
+.filters{padding:16px;margin-bottom:18px;display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+input,select{width:100%;padding:13px 14px;border:1px solid #cbd8e6;border-radius:10px;background:white;font:inherit;color:var(--ink);min-width:0}
+.count{color:var(--muted);margin:8px 2px 14px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.resource{padding:18px;display:flex;flex-direction:column;gap:8px}.resource h2{font-size:21px;line-height:1.45;color:var(--navy);margin:0;overflow-wrap:anywhere}
+.meta{font-size:14px;color:var(--blue);font-weight:700}.desc{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
+.btn{display:inline-block;text-align:center;background:var(--green);color:#fff;text-decoration:none;border:0;border-radius:10px;padding:12px 16px;font-weight:700;font-size:16px;margin-top:6px}
+.btn:focus,input:focus,select:focus{outline:3px solid #93c5fd;outline-offset:2px}
+.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:30px 12px}
+@media(max-width:650px){.filters{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.resource h2{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">THE DIGITAL STAFF ROOM</div>
+  <p>ఉపాధ్యాయులు, విద్యార్థులు మరియు తల్లిదండ్రుల కోసం విద్యా వనరులు</p>
+  <a href="index.html">← ప్రధాన వెబ్‌సైట్‌కు వెళ్లండి</a>
+</header>
+<main class="wrap">
+  <section class="intro">
+    <h1>📚 విద్యా వనరులు</h1>
+    <p>ప్రచురించిన పాఠ్యసామగ్రిని వెతకండి, తెరవండి మరియు డౌన్‌లోడ్ చేసుకోండి. లాగిన్ అవసరం లేదు.</p>
+  </section>
+  <section class="filters" aria-label="వనరుల శోధన">
+    <input id="search" type="search" placeholder="🔍 పేరు లేదా వివరణతో వెతకండి..." aria-label="వనరుల కోసం వెతకండి">
+    <select id="classFilter" aria-label="తరగతి ఎంపిక"><option value="">అన్ని తరగతులు</option></select>
+    <select id="subjectFilter" aria-label="విషయం ఎంపిక"><option value="">అన్ని విభాగాలు / విషయాలు</option></select>
+  </section>
+  <div id="count" class="count" aria-live="polite">వనరులు లోడ్ అవుతున్నాయి...</div>
+  <section id="list" class="grid" aria-live="polite"></section>
+</main>
+<footer>Designed and Developed by <strong>A SIVA PRASANNA KUMAR</strong> · THE DIGITAL STAFF ROOM</footer>
+<script>
+const db = window.supabaseClient;
+const list = document.getElementById('list');
+const count = document.getElementById('count');
+const search = document.getElementById('search');
+const classFilter = document.getElementById('classFilter');
+const subjectFilter = document.getElementById('subjectFilter');
+let materials = [];
+
+function showMessage(message){
+  list.className = '';
+  list.innerHTML = '';
+  const box = document.createElement('div');
+  box.className = 'empty';
+  box.textContent = message;
+  list.appendChild(box);
+  count.textContent = '';
+}
+function addOptions(select, values, firstLabel){
+  select.innerHTML = '';
+  const first = document.createElement('option');
+  first.value = '';
+  first.textContent = firstLabel;
+  select.appendChild(first);
+  [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b)).forEach(value=>{
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = value;
+    select.appendChild(option);
+  });
+}
+function render(){
+  const q = search.value.trim().toLocaleLowerCase();
+  const cls = classFilter.value;
+  const subject = subjectFilter.value;
+  const filtered = materials.filter(m=>{
+    const haystack = [m.title,m.class_name,m.subject,m.description,m.audience].filter(Boolean).join(' ').toLocaleLowerCase();
+    return (!q || haystack.includes(q)) && (!cls || m.class_name===cls) && (!subject || m.subject===subject);
+  });
+  list.innerHTML = '';
+  list.className = 'grid';
+  count.textContent = `మొత్తం ${filtered.length} వనరులు`;
+  if(!filtered.length){showMessage('మీ ఎంపికకు సరిపోయే ప్రచురిత వనరులు లేవు.');return;}
+  filtered.forEach(m=>{
+    const card = document.createElement('article');
+    card.className = 'resource';
+    const title = document.createElement('h2');
+    title.textContent = m.title || m.file_name || 'పేరు లేని వనరు';
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    meta.textContent = [m.class_name,m.subject].filter(Boolean).join(' · ');
+    const desc = document.createElement('div');
+    desc.className = 'desc';
+    desc.textContent = m.description || '';
+    const link = document.createElement('a');
+    link.className = 'btn';
+    link.textContent = 'తెరవండి / డౌన్‌లోడ్ చేయండి';
+    const {data:fileData} = db.storage.from('learning-materials').getPublicUrl(m.storage_path);
+    link.href = fileData.publicUrl;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    card.append(title,meta,desc,link);
+    list.appendChild(card);
+  });
+}
+async function loadMaterials(){
+  if(!db){showMessage('Supabase కనెక్షన్ అందుబాటులో లేదు. supabase-config.js ఫైల్‌ను పరిశీలించండి.');return;}
+  count.textContent = 'వనరులు లోడ్ అవుతున్నాయి...';
+  const {data,error} = await db.from('materials')
+    .select('id,title,class_name,subject,audience,description,storage_path,file_name')
+    .eq('status','published')
+    .order('published_at',{ascending:false});
+  if(error){showMessage('వనరులు లోడ్ కాలేదు: '+error.message);return;}
+  materials = data || [];
+  if(!materials.length){showMessage('ఇంకా ప్రచురించిన వనరులు లేవు.');return;}
+  addOptions(classFilter,materials.map(m=>m.class_name),'అన్ని తరగతులు');
+  addOptions(subjectFilter,materials.map(m=>m.subject),'అన్ని విభాగాలు / విషయాలు');
+  render();
+}
+search.addEventListener('input',render);
+classFilter.addEventListener('change',render);
+subjectFilter.addEventListener('change',render);
+loadMaterials();
+</script>
+</body>
+</html>
