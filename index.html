@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="THE DIGITAL STAFF ROOM - Education, Teachers and Technology">
+  <title>THE DIGITAL STAFF ROOM</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #17243a;
+    }
+
+    header {
+      background: #082b50;
+      color: white;
+      padding: 18px 5%;
+      text-align: center;
+    }
+
+    .brand {
+      font-size: 27px;
+      font-weight: bold;
+    }
+
+    header p {
+      color: #f5c34d;
+      margin-top: 8px;
+    }
+
+    nav {
+      background: #064b79;
+      padding: 13px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      display: inline-block;
+      padding: 8px 12px;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #082b50, #087b75);
+      color: white;
+      text-align: center;
+      padding: 65px 20px;
+    }
+
+    .hero h1 {
+      font-size: 34px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      line-height: 1.7;
+    }
+
+    .hero button {
+      margin-top: 25px;
+      padding: 13px 25px;
+      border: none;
+      border-radius: 8px;
+      background: #f5c34d;
+      color: #082b50;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .section {
+      padding: 35px 6%;
+      text-align: center;
+    }
+
+    .section h2 {
+      margin-bottom: 25px;
+      color: #082b50;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+
+    .card .emoji {
+      font-size: 38px;
+    }
+
+    .card h3 {
+      margin: 12px 0;
+      color: #087b75;
+    }
+
+    .card p {
+      color: #526174;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .tools {
+      background: #e8f1f8;
+    }
+
+    footer {
+      background: #082b50;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: #f5c34d;
+    }
+
+    @media(max-width: 600px) {
+      .brand { font-size: 22px; }
+      .hero h1 { font-size: 27px; }
+      nav a { padding: 7px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">📚 THE DIGITAL STAFF ROOM</div>
+  <p>Knowledge Today, A Brighter Tomorrow</p>
+</header>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#teachers">Teachers</a>
+  <a href="#students">Students</a>
+  <a href="#schools">Schools</a>
+  <a href="#inclusive">Inclusive Education</a>
+  <a href="#tools">Digital Tools</a>
+</nav>
+
+<section class="hero" id="home">
+  <h1>Welcome to THE DIGITAL STAFF ROOM</h1>
+  <p>
+    One Platform. Every Teacher. Every School.<br>
+    Learn • Share • Update • Grow • Empower
+  </p>
+  <button onclick="document.getElementById('teachers').scrollIntoView({behavior:'smooth'})">
+    Explore Our Services
+  </button>
+</section>
+
+<section class="section" id="teachers">
+  <h2>👨‍🏫 Teacher Zone</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📚</div>
+      <h3>Lesson Plans</h3>
+      <p>Teaching plans, classroom activities and subject resources.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📝</div>
+      <h3>Worksheets</h3>
+      <p>Ready-to-use worksheets and question papers.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📊</div>
+      <h3>Marks & Grades</h3>
+      <p>Student marks, grading and result analysis tools.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="students">
+  <h2>🎓 Student Learning Zone</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📖</div>
+      <h3>Study Materials</h3>
+      <p>Learning resources for Classes 1 to 10.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🎯</div>
+      <h3>Online Tests</h3>
+      <p>Practice questions, quizzes and self-assessment.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">💡</div>
+      <h3>Learning Activities</h3>
+      <p>Interactive activities for better understanding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schools">
+  <h2>🏫 School Management Zone</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">📋</div>
+      <h3>School Records</h3>
+      <p>Digital registers and school information tools.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🗓️</div>
+      <h3>Timetable Creator</h3>
+      <p>Create class-wise and teacher-wise timetables.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📈</div>
+      <h3>School Reports</h3>
+      <p>Academic performance and result analysis.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="inclusive">
+  <h2>💚 Inclusive Education Zone</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🤝</div>
+      <h3>CWSN Resources</h3>
+      <p>Inclusive learning resources and accessible materials.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🧩</div>
+      <h3>IEP Support</h3>
+      <p>Individual education planning resources and tools.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌈</div>
+      <h3>Special Learning</h3>
+      <p>Activities for diverse learning needs.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tools" id="tools">
+  <h2>🛠️ Digital Education Tools</h2>
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🧮</div>
+      <h3>Calculators</h3>
+      <p>Useful educational calculation tools.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">📄</div>
+      <h3>PDF Resources</h3>
+      <p>Downloadable learning and teaching materials.</p>
+    </div>
+    <div class="card">
+      <div class="emoji">🌐</div>
+      <h3>Education Updates</h3>
+      <p>Important education news and information.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h3>📚 THE DIGITAL STAFF ROOM</h3>
+  <p>One Platform. Every Teacher. Every School.</p>
+  <p>Founded by <strong>A SIVA PRASANNA KUMAR</strong></p>
+  <p>© 2026 THE DIGITAL STAFF ROOM. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
